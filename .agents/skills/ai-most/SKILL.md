@@ -46,12 +46,17 @@ Works directly inside **any multimodal AI agent session** (Codex, Claude Code, A
    - **Pass 2 — `PRED` (Optional population forecast):** Only when requested, estimate how 100 culturally varied ordinary people would respond to the exact same wording (`A X% | B Y% | Tie Z%`, integers summing to 100). Label clearly as an AI estimate, not real survey data.
    - **Pass 3 — On-Demand `W2–W6`, Post-Hoc `LS15`, or Paper Background:** **Strictly after** `SIM1` (and `PRED`) are finalized, if and only if the user explicitly requests `W2–W6`, post-hoc 15 properties scoring (`LS15`), or methodology background, read [references/research-protocol.md](references/research-protocol.md) for verbatim `W2–W6` wordings and the canonical 15 properties rubric (`0` not evident to `1` clearly evident, total out of `15`).
 3. **Return concise, clean results in chat.**
-   - **Single pair default format** (unless the user requests `A/B only`, `PRED`, or post-hoc `LS15`):
+   - **Single pair default format** (unless the user requests `A/B only`, `PRED`, `visual card`, or post-hoc `LS15`):
      - `Choice: A` (or `B`) + 1 short plain sentence (≤15 words)
      - Optional (when asked): `100-person estimate (AI forecast): A X% | B Y% | Tie Z%`
      - Optional post-hoc (when asked): `LS15 (Analytical 15 properties): A X.X/15 | B Y.Y/15`
+   - **Interactive Visual Card (Zero-Dependency HTML Report):** Whenever the user asks for a visual card/UI/report (or invokes *"open AI-MOST card"* after judgment is locked), run the bundled zero-dependency script `scripts/render_most_card.py` **strictly after** Pass 1 `SIM1` is finalized:
+     ```bash
+     python3 scripts/render_most_card.py --img-a imgA.jpg --img-b imgB.jpg --choice A --feeling "..." --out most_card.html
+     ```
+     This renders a single-file, self-contained, bilingual (`EN / 中文`) side-by-side comparison card that opens directly in any browser or agent preview pane without Node.js, servers, or API keys.
    - **Multiple pairs or wordings:** Compact Markdown table. Omit lengthy essays unless the user asks for an explanation.
-   - Do not create unsolicited report files unless the user explicitly asks to export logs or run a batch audit.
+   - Do not create unsolicited report files unless the user explicitly asks to export logs, generate a visual card, or run a batch audit.
 
 ## Blind Swap-Balanced Multi-Vendor CLI (`Calibration Health`)
 
