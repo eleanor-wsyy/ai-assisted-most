@@ -40,7 +40,7 @@ export async function callUserAI(settings: AiSettings, request: { prompt: string
   if (!settings.model || (!settings.key && !destination.local)) {
     throw new AiRequestError(
       'MISSING_SETTINGS',
-      '当前网页版直连模型需要在顶部填入 API Key 并点击「应用模型」。若暂不配 Key，可直接去顶部「自我之镜」免 Key 体验全部 46 对书目与 7 组名校地标，或在对话中直接把图发给 AI Agent 调用 ai-most Skill。',
+      'No API key loaded. Enter an API key (e.g., Google Gemini or OpenAI for direct browser calls) and click "Apply Model" above—or click "Replay Verified 7-Lab Audit (No Key)" right below. / 请先在顶部填入 API Key 并点击「应用模型」；免 Key 可直接点击下方「免 Key 一键回放论文 7 厂实测」。',
     );
   }
 
@@ -69,7 +69,10 @@ export async function callUserAI(settings: AiSettings, request: { prompt: string
     method: 'POST', headers, body: JSON.stringify(body), redirect: 'error',
   }, { timeoutMs: 120_000, retries: 0 });
   if (!response.ok) {
-    throw new AiRequestError(`HTTP_${response.status}`, `模型服务返回 HTTP ${response.status}。请检查 API Key、模型名称、Base URL 和额度（注：sk-kimi- 开头的 Kimi Code 会员 Key 需使用 https://api.kimi.com/coding/v1，且可能受浏览器跨域限制，推荐在终端用 scripts/ai_most_cli.py 调用）。`);
+    throw new AiRequestError(
+      `HTTP_${response.status}`,
+      `API returned HTTP ${response.status}. Check API key, model name, Base URL, or browser CORS limits (for Kimi Code / non-CORS endpoints, run scripts/ai_most_cli.py locally). / 模型接口返回 HTTP ${response.status}，请核对 Key、模型名、Base URL 或浏览器跨域限制（sk-kimi- 等不支持网页直连的接口请改用终端 CLI）。`,
+    );
   }
   const reply = gemini ? data?.candidates?.[0]?.content?.parts?.filter(part => !part.thought).map(part => part.text ?? '').join('')
     : data?.choices?.[0]?.message?.content;

@@ -1,10 +1,19 @@
 import { useState } from "react";
 import { BEAUTIMETER_BOOK_REFERENCES } from "../data/mostBookDataset";
 import { resolvePairAssets, type Run } from "../lib/mostHumanPilot";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const PRESIDENTIAL_I07_VERIFIED = {
-  summary: "7 家实验室 8 模型标准化平视盲测：13 / 16 试次（81.2%）选 1941 罗斯福图书馆（A）",
-  detail: "Google、Anthropic (Sonnet)、Alibaba、ByteDance、Zhipu 均左右互换双序一致选 1941 FDR；6 座总统图书馆循环赛总胜率 FDR 71.2% vs. Obama 32.5%。",
+  en: {
+    title: "I07 Presidential Libraries · Verified 7-Lab Study Finding",
+    summary: "8 models across 7 independent AI labs (standardized eye-level blind test): 13 / 16 trials (81.2%) chose 1941 FDR Library (A)",
+    detail: "Google, Anthropic (Sonnet), Alibaba, ByteDance, and Zhipu all picked 1941 FDR consistently across both swapped orders; across the full 6-library round-robin tournament, FDR led at 71.2% vs. Obama Center at 32.5%.",
+  },
+  zh: {
+    title: "I07 总统图书馆对照 · 论文实证结论",
+    summary: "7 家实验室 8 模型标准化平视盲测：13 / 16 试次（81.2%）选 1941 罗斯福图书馆（A）",
+    detail: "Google、Anthropic (Sonnet)、Alibaba、ByteDance、Zhipu 均左右互换双序一致选 1941 FDR；6 座总统图书馆循环赛总胜率 FDR 71.2% vs. Obama 32.5%。",
+  },
 };
 
 export function MirrorComparison({
@@ -14,6 +23,8 @@ export function MirrorComparison({
   run: Run;
   onReveal: () => boolean;
 }) {
+  const { language } = useLanguage();
+  const zh = language === "zh";
   const [open, setOpen] = useState(Boolean(run.revealed));
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -32,13 +43,18 @@ export function MirrorComparison({
 
   const copySkillCmd = async (pairId: string) => {
     try {
-      await navigator.clipboard.writeText(`用 ai-most Skill 测一下内置地标 ${pairId}`);
+      const text = zh
+        ? `用 ai-most Skill 测一下内置地标 ${pairId}`
+        : `Use the ai-most Skill to evaluate built-in iconic pair ${pairId} with W1.`;
+      await navigator.clipboard.writeText(text);
       setCopiedId(pairId);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {
       // ignore clipboard restrictions
     }
   };
+
+  const i07 = PRESIDENTIAL_I07_VERIFIED[language];
 
   return (
     <div className="space-y-3 pt-2">
@@ -56,10 +72,16 @@ export function MirrorComparison({
         }}
       >
         {open
-          ? "收起实证对照"
+          ? zh
+            ? "收起实证对照"
+            : "Hide Empirical Comparison"
           : isIconicRun
-            ? "揭晓建筑名称与论文实证对照"
-            : "揭晓 Alexander 原著与 Beautimeter 15 属性对照"}
+            ? zh
+              ? "揭晓建筑名称与论文实证对照"
+              : "Reveal Buildings & Verified Study Results"
+            : zh
+              ? "揭晓 Alexander 原著与 Beautimeter 15 属性对照"
+              : "Reveal Alexander Book & Beautimeter 15 Properties Reference"}
       </button>
 
       {open && (
@@ -68,7 +90,7 @@ export function MirrorComparison({
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-white p-3.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  与 Alexander 原著生命度方向一致
+                  {zh ? "与 Alexander 原著生命度方向一致" : "Agreement with Alexander's Book Direction"}
                 </p>
                 <p className="mt-1 text-xl font-bold text-stone-900">
                   {agreeAlexander} / {bookChoices.length}{" "}
@@ -77,12 +99,14 @@ export function MirrorComparison({
                   </span>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  基于《The Nature of Order》原著标注的较高生命度方向（已自动还原你作答时的左右随机顺序）。
+                  {zh
+                    ? "基于《The Nature of Order》原著标注的较高生命度方向（已自动还原你作答时的左右随机顺序）。"
+                    : "Compared against the higher-life reference in The Nature of Order (left–right randomization automatically unblinded)."}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-white p-3.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  与 Beautimeter 15 属性评分一致
+                  {zh ? "与 Beautimeter 15 属性评分一致" : "Agreement with Beautimeter (15 Properties)"}
                 </p>
                 <p className="mt-1 text-xl font-bold text-stone-900">
                   {agreeBeautimeter} / {bookChoices.length}{" "}
@@ -91,7 +115,9 @@ export function MirrorComparison({
                   </span>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  对照 Jiang (2025) 公开的 15 属性理性分析打分（原文 46 对与原著一致率 41/46 = 89.1%）。
+                  {zh
+                    ? "对照 Jiang (2025) 公开的 15 属性理性分析打分（原文 46 对与原著一致率 41/46 = 89.1%）。"
+                    : "Compared against Jiang (2025) published 15 properties analytical scores (41/46 = 89.1% agreement across all book pairs)."}
                 </p>
               </div>
             </div>
@@ -99,9 +125,9 @@ export function MirrorComparison({
 
           {isIconicRun && (
             <div className="rounded-xl border border-primary/25 bg-white p-3.5 space-y-1 text-xs">
-              <p className="font-bold text-primary">I07 总统图书馆对照 · 论文实证结论</p>
-              <p className="font-semibold text-stone-900">{PRESIDENTIAL_I07_VERIFIED.summary}</p>
-              <p className="text-muted-foreground leading-relaxed">{PRESIDENTIAL_I07_VERIFIED.detail}</p>
+              <p className="font-bold text-primary">{i07.title}</p>
+              <p className="font-semibold text-stone-900">{i07.summary}</p>
+              <p className="text-muted-foreground leading-relaxed">{i07.detail}</p>
             </div>
           )}
 
@@ -109,13 +135,13 @@ export function MirrorComparison({
             <table className="w-full text-left text-xs">
               <thead className="border-b border-border bg-stone-50 text-stone-700">
                 <tr>
-                  <th className="p-2.5 font-semibold">编号与图对</th>
-                  <th className="p-2.5 font-semibold">你的静观选择¹</th>
+                  <th className="p-2.5 font-semibold">{zh ? "编号与图对" : "Pair"}</th>
+                  <th className="p-2.5 font-semibold">{zh ? "你的静观选择¹" : "Your Choice¹"}</th>
                   {isIconicRun ? (
-                    <th className="p-2.5 font-semibold">建筑揭晓与实证参考</th>
+                    <th className="p-2.5 font-semibold">{zh ? "建筑揭晓与实证参考" : "Buildings & Empirical Reference"}</th>
                   ) : (
                     <>
-                      <th className="p-2.5 font-semibold">Alexander 原著</th>
+                      <th className="p-2.5 font-semibold">{zh ? "Alexander 原著" : "Alexander Book"}</th>
                       <th className="p-2.5 font-semibold">Beautimeter (15 properties)</th>
                     </>
                   )}
@@ -130,34 +156,36 @@ export function MirrorComparison({
                     <tr key={item.pair} className="border-t border-border/70 align-top">
                       <td className="p-2.5">
                         <div className="font-bold text-stone-900">{item.pair}</div>
-                        <div className="mt-0.5 text-[11px] text-muted-foreground">{asset.titleZh}</div>
+                        <div className="mt-0.5 text-[11px] text-muted-foreground">
+                          {zh ? asset.titleZh : asset.titleEn}
+                        </div>
                       </td>
                       <td className="p-2.5">
                         {item.canonical ? (
                           <span className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 font-semibold text-stone-900">
-                            原图 {item.canonical}
+                            {zh ? `原图 ${item.canonical}` : `Image ${item.canonical}`}
                             {!isIconicRun && ref && (
                               <span className={matchedBook ? "text-emerald-700" : "text-amber-700"}>
-                                {matchedBook ? "· 同向" : "· 相反"}
+                                {matchedBook ? (zh ? "· 同向" : "· Match") : zh ? "· 相反" : "· Opposite"}
                               </span>
                             )}
                           </span>
                         ) : (
-                          <span className="text-muted-foreground">跳过</span>
+                          <span className="text-muted-foreground">{zh ? "跳过" : "Skipped"}</span>
                         )}
                       </td>
                       {isIconicRun ? (
                         <td className="p-2.5 space-y-1">
                           <div>
-                            <strong>A：</strong>
-                            {asset.labelA}
+                            <strong>A:</strong> {asset.labelA}
                             <span className="mx-1.5 text-stone-400">vs.</span>
-                            <strong>B：</strong>
-                            {asset.labelB}
+                            <strong>B:</strong> {asset.labelB}
                           </div>
                           {item.pair === "I07" ? (
                             <p className="text-[11px] font-medium text-primary">
-                              论文 7 厂 8 模型平视盲测：81.2% (13/16) 选 A（1941 FDR）
+                              {zh
+                                ? "论文 7 厂 8 模型平视盲测：81.2% (13/16) 选 A（1941 FDR）"
+                                : "7-lab × 8-model eye-level blind test: 81.2% (13/16) chose A (1941 FDR)"}
                             </p>
                           ) : (
                             <button
@@ -166,15 +194,19 @@ export function MirrorComparison({
                               className="text-[11px] font-medium text-primary underline underline-offset-2"
                             >
                               {copiedId === item.pair
-                                ? "已复制！直接粘贴到 AI 对话即可调用 Skill 实时测这对图"
-                                : "复制 Skill 指令，让 AI 对话模型实时测这对图"}
+                                ? zh
+                                  ? "已复制！直接粘贴到 AI 对话即可调用 Skill 实时测这对图"
+                                  : "Copied! Paste into any Skill-enabled AI chat to test this pair"
+                                : zh
+                                  ? "复制 Skill 指令，让 AI 对话模型实时测这对图"
+                                  : "Copy zero-key Skill prompt for this pair"}
                             </button>
                           )}
                         </td>
                       ) : (
                         <>
                           <td className="p-2.5 font-semibold text-stone-900">
-                            {ref ? `原图 ${ref.alexanderHigher} 更高` : "—"}
+                            {ref ? (zh ? `原图 ${ref.alexanderHigher} 更高` : `Image ${ref.alexanderHigher} higher`) : "—"}
                           </td>
                           <td className="p-2.5 text-stone-700">
                             {ref ? (
@@ -199,7 +231,15 @@ export function MirrorComparison({
           </div>
 
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            ¹ 作答时所有图对的左右位置均已自动随机打乱并隐藏原图编号；上表中的「原图 A / 原图 B」已按原数据归位，便于直接对照。想把你自己的任意两张照片交给当前 AI 模型零 Key 实时测试，直接在 Antigravity / Claude Code / Codex / Cursor 对话里发送照片并调用 <code>ai-most</code> Skill 即可。
+            {zh ? (
+              <>
+                ¹ 作答时所有图对的左右位置均已自动随机打乱并隐藏原图编号；上表中的「原图 A / 原图 B」已按原数据归位，便于直接对照。想把你自己的任意两张照片交给 AI 零 Key 实时测试，可在 Antigravity / Claude Code / Codex / Cursor 对话里发送照片并调用 <code>ai-most</code> Skill。
+              </>
+            ) : (
+              <>
+                ¹ Left–right placement was randomized and unlabelled during judgment; Image A and Image B above are restored to canonical source order. To test your own photos live with zero API key, drop two images into any AI agent supporting the <code>ai-most</code> Skill.
+              </>
+            )}
           </p>
         </div>
       )}

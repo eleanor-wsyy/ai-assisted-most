@@ -73,7 +73,7 @@ export function useLanguage() {
     };
 
     return {
-        language: 'en',
+        language: 'en' as Language,
         setLanguage: () => console.warn('setLanguage called outside provider'),
         t: defaultT,
         trans: translations['en']

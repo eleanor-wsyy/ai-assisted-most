@@ -5,6 +5,15 @@ export const questions = {
   W1: "哪一张更像你自己？",
   W2: "哪一张更能代表完整的你？",
 } as const;
+
+export const questionsByLang = {
+  en: {
+    W1: "Which of the two is more like your own self?",
+    W2: "Which of the two seems closer to representing you, your own self, in your totality?",
+  },
+  zh: questions,
+} as const;
+
 export type Word = keyof typeof questions;
 export type Mode = "iconic" | "practice" | "book46" | "pilot";
 export type Side = "A" | "B";
@@ -94,17 +103,20 @@ export function choose(t: Item, answer: NonNullable<Item["answer"]>): Item {
 
 export function resolvePairAssets(pairId: string): {
   kind: "iconic" | "book";
+  titleEn: string;
   titleZh: string;
   labelA: string;
   labelB: string;
   imageA: string;
   imageB: string;
+  sharedObjectsEn?: readonly [string, string];
   sharedObjectsZh?: readonly [string, string];
 } {
   const iconic = ICONIC_BUILDING_PAIRS.find((p) => p.id === pairId);
   if (iconic) {
     return {
       kind: "iconic",
+      titleEn: iconic.titleEn,
       titleZh: iconic.titleZh,
       labelA: iconic.labelA,
       labelB: iconic.labelB,
@@ -116,20 +128,23 @@ export function resolvePairAssets(pairId: string): {
   if (book) {
     return {
       kind: "book",
+      titleEn: `${pairId} · ${book.propertyEn}`,
       titleZh: `${pairId} · ${book.propertyZh}`,
-      labelA: book.sharedImageObjects ? book.sharedImageObjects.zh[0] : `${pairId} 原图 A`,
-      labelB: book.sharedImageObjects ? book.sharedImageObjects.zh[1] : `${pairId} 原图 B`,
+      labelA: book.sharedImageObjects ? book.sharedImageObjects.en[0] : `${pairId} Image A`,
+      labelB: book.sharedImageObjects ? book.sharedImageObjects.en[1] : `${pairId} Image B`,
       imageA: book.imageA,
       imageB: book.imageB,
+      sharedObjectsEn: book.sharedImageObjects?.en,
       sharedObjectsZh: book.sharedImageObjects?.zh,
     };
   }
   const base = `${import.meta.env.BASE_URL}output/most-ai-study-2026-11-14/ppt_images`;
   return {
     kind: "book",
+    titleEn: pairId,
     titleZh: pairId,
-    labelA: `${pairId} 原图 A`,
-    labelB: `${pairId} 原图 B`,
+    labelA: `${pairId} Image A`,
+    labelB: `${pairId} Image B`,
     imageA: `${base}/${pairId}_A.png?v=ppt-audit-2`,
     imageB: `${base}/${pairId}_B.png?v=ppt-audit-2`,
   };

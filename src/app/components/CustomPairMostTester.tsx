@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   Download,
+  History,
   Loader2,
   Play,
   ShieldCheck,
@@ -16,6 +17,7 @@ import { mapMostAiReplyToSourceOrder, parseMostAiReply } from '@/app/lib/mostAiP
 import { MOST_WORDINGS, type MostWordingId } from '@/app/data/mostBookDataset';
 import { ICONIC_BUILDING_PAIRS, type IconicBuildingPair } from '@/app/data/iconicBuildingPairs';
 import { properties as livingProperties } from '@/app/data/properties';
+import { useLanguage } from '@/app/i18n/LanguageContext';
 
 type UploadedImage = {
   name: string;
@@ -42,6 +44,26 @@ type CustomSwapTrialRecord = {
   pred?: { a: number; b: number; tie: number } | null;
   ls15?: { scoreA: number; scoreB: number } | null;
 };
+
+/** Authentic blind swap-counterbalanced verdicts from our 7-lab × 8-model study on I07 (1941 FDR vs. 2026 Obama). */
+const VERIFIED_I07_SEVEN_LAB_TRIALS: Array<{
+  vendor: string;
+  model: string;
+  o0Raw: 'A' | 'B';
+  o0Canon: 'A' | 'B';
+  o1Raw: 'A' | 'B';
+  o1Canon: 'A' | 'B';
+  consistent: boolean;
+}> = [
+  { vendor: 'Google', model: 'gemini-3.8-flash', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Anthropic', model: 'claude-sonnet-5-5', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Alibaba', model: 'qwen3.7-flash', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'ByteDance', model: 'doubao-seed-2-0-lite', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Zhipu', model: 'glm-5.3-flashx', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'OpenAI', model: 'gpt-6-luna', o0Raw: 'A', o0Canon: 'A', o1Raw: 'A', o1Canon: 'B', consistent: false },
+  { vendor: 'Anthropic', model: 'claude-haiku-5-5', o0Raw: 'B', o0Canon: 'B', o1Raw: 'B', o1Canon: 'A', consistent: false },
+  { vendor: 'Moonshot', model: 'kimi-k2.5', o0Raw: 'B', o0Canon: 'B', o1Raw: 'B', o1Canon: 'A', consistent: false },
+];
 
 function readFileAsImage(file: File): Promise<UploadedImage> {
   return new Promise((resolve, reject) => {
@@ -115,6 +137,9 @@ function buildLs15Prompt(): string {
 }
 
 export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }) {
+  const { language } = useLanguage();
+  const zh = language === 'zh';
+
   const [imageA, setImageA] = useState<UploadedImage | null>(null);
   const [imageB, setImageB] = useState<UploadedImage | null>(null);
   const [runSwap, setRunSwap] = useState(true);
@@ -127,6 +152,7 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
   const [copiedSkillCmd, setCopiedSkillCmd] = useState(false);
   const [loadingPresetId, setLoadingPresetId] = useState<string | null>(null);
   const [activePreset, setActivePreset] = useState<IconicBuildingPair | null>(null);
+  const [showVerifiedReplay, setShowVerifiedReplay] = useState(false);
   const [history, setHistory] = useState<CustomSwapTrialRecord[]>([]);
 
   const activeWording = MOST_WORDINGS.find(w => w.id === wordingId) ?? MOST_WORDINGS[0];
@@ -144,10 +170,23 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       setImageB(loadedB);
       setActivePreset(pair);
     } catch {
-      setError(`载入内置地标 ${pair.id} 失败，请检查静态资源路径或改用本地上传。`);
+      setError(
+        zh
+          ? `载入内置地标 ${pair.id} 失败，请检查静态资源路径或改用本地上传。`
+          : `Failed to load built-in landmark ${pair.id}. Please retry or upload local photos.`,
+      );
     } finally {
       setLoadingPresetId(null);
     }
+  };
+
+  const replayVerifiedSevenLabI07 = async () => {
+    const i07 = ICONIC_BUILDING_PAIRS.find(p => p.id === 'I07');
+    if (i07 && activePreset?.id !== 'I07') {
+      await loadIconicPreset(i07);
+    }
+    setShowVerifiedReplay(true);
+    setError('');
   };
 
   const handleUpload = (slot: 'A' | 'B') => async (event: ChangeEvent<HTMLInputElement>) => {
@@ -160,7 +199,11 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       if (slot === 'A') setImageA(loaded);
       else setImageB(loaded);
     } catch {
-      setError('图片读取失败，请尝试 PNG / JPG / WebP 格式。');
+      setError(
+        zh
+          ? '图片读取失败，请尝试 PNG / JPG / WebP 格式。'
+          : 'Could not read image file. Try JPG, PNG, or WebP.',
+      );
     }
   };
 
@@ -175,7 +218,11 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       setCopiedPrompt(true);
       setTimeout(() => setCopiedPrompt(false), 2000);
     } catch {
-      setError('无法自动复制，请手动从 gpt-tools/gemini-gem-and-claude-project.md 复制提示词。');
+      setError(
+        zh
+          ? '无法自动复制，请手动从 gpt-tools/gemini-gem-and-claude-project.md 复制提示词。'
+          : 'Clipboard unavailable; copy manually from gpt-tools/gemini-gem-and-claude-project.md.',
+      );
     }
   };
 
@@ -186,7 +233,7 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
     setError('');
     try {
       const simPrompt = buildCalibratedSim1Prompt(wordingId);
-      setStatusMsg('Step 1/2: 正在运行正序盲测 o0 (A | B)...');
+      setStatusMsg(zh ? 'Step 1/2: 正在运行正序盲测 o0 (A | B)...' : 'Step 1/2: Running forward blind trial o0 (A | B)...');
       const resO0 = await callUserAI(settings, { prompt: simPrompt, images: [imageA.payload, imageB.payload] });
       const parsedO0 = parseMostAiReply(resO0.reply, 'sim1');
       const o0RawSlot = parsedO0.choice;
@@ -198,7 +245,11 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       let o1Feeling = '';
 
       if (runSwap) {
-        setStatusMsg('Step 2/2: 正在运行左右互换盲测 o1 (B | A) 以检验 Calibration Health...');
+        setStatusMsg(
+          zh
+            ? 'Step 2/2: 正在运行左右互换盲测 o1 (B | A) 以检验 Calibration Health...'
+            : 'Step 2/2: Running swapped blind trial o1 (B | A) for Calibration Health...',
+        );
         const resO1 = await callUserAI(settings, { prompt: simPrompt, images: [imageB.payload, imageA.payload] });
         const rawParsedO1 = parseMostAiReply(resO1.reply, 'sim1');
         const mappedO1 = mapMostAiReplyToSourceOrder(rawParsedO1, true);
@@ -209,7 +260,7 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
 
       let pred: { a: number; b: number; tie: number } | null = null;
       if (includePred) {
-        setStatusMsg('正在运行群体预测 PRED（100 名普通人分布）...');
+        setStatusMsg(zh ? '正在运行群体预测 PRED（100 名普通人分布）...' : 'Running 100-person forecast PRED...');
         const resPred = await callUserAI(settings, {
           prompt: buildPredPrompt(wordingId),
           images: [imageA.payload, imageB.payload],
@@ -222,7 +273,11 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
 
       let ls15: { scoreA: number; scoreB: number } | null = null;
       if (includeLs15) {
-        setStatusMsg('正在独立运行分析侧 LS15（15 项活结构评分，与直觉隔离）...');
+        setStatusMsg(
+          zh
+            ? '正在独立运行分析侧 LS15（15 属性评分，与直觉隔离）...'
+            : 'Running separate analytical LS15 (15 properties, isolated from intuition)...',
+        );
         const resLs = await callUserAI(settings, {
           prompt: buildLs15Prompt(),
           images: [imageA.payload, imageB.payload],
@@ -263,7 +318,13 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       setHistory(prev => [record, ...prev]);
       setStatusMsg('');
     } catch (cause) {
-      setError(cause instanceof AiRequestError ? cause.message : '请求失败，请确认页面顶部已填写有效模型与 API Key 并点击「应用模型」。');
+      setError(
+        cause instanceof AiRequestError
+          ? cause.message
+          : zh
+            ? '请求失败，请确认顶部已填写支持网页直连的模型与 API Key 并点击「应用模型」。'
+            : 'Request failed. Verify a browser-accessible API key and click "Apply Model" above.',
+      );
       setStatusMsg('');
     } finally {
       setRunning(false);
@@ -305,22 +366,50 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
           <div className="flex items-center gap-2">
             <Sparkles size={18} className="text-primary" />
             <h2 className="font-serif text-lg font-semibold">
-              自由上传任意两张照片 · 自动左右互换盲测与校准体检 (Custom Pair AI-MOST)
+              {zh
+                ? '自由上传任意两张照片 · 自动左右互换盲测与校准体检 (Custom Pair AI-MOST)'
+                : 'Custom 2-Photo Blind Swap-Balanced AI-MOST & Calibration Audit'}
             </h2>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            上传任意两张建筑、街道或日用品照片（建议平视白天正面照），默认自动执行正序 <code className="rounded bg-stone-100 px-1">o0 (A|B)</code> + 反序 <code className="rounded bg-stone-100 px-1">o1 (B|A)</code> 独立盲测，实时检验 <strong>Calibration Health（Swap % &amp; RawA %）</strong>。
+            {zh ? (
+              <>
+                上传任意两张建筑、街道或日用品照片（建议平视白天正面照），默认自动执行正序 <code className="rounded bg-stone-100 px-1">o0 (A|B)</code> + 反序 <code className="rounded bg-stone-100 px-1">o1 (B|A)</code> 独立盲测，实时检验 <strong>Calibration Health（Swap % &amp; RawA %）</strong>。
+              </>
+            ) : (
+              <>
+                Upload any two daytime, eye-level photos (or load an iconic pair below). Runs stateless forward <code className="rounded bg-stone-100 px-1">o0 (A|B)</code> and swapped <code className="rounded bg-stone-100 px-1">o1 (B|A)</code> calls to measure live <strong>Calibration Health (Swap % &amp; RawA %)</strong>.
+              </>
+            )}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={replayVerifiedSevenLabI07}
+            className="inline-flex items-center gap-1.5 rounded-full border border-stone-900 bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-primary hover:border-primary transition-colors"
+          >
+            <History size={13} />
+            {zh ? '免 Key 一键回放论文 7 厂实测 (I07)' : 'Replay Verified 7-Lab Audit (I07 · No Key)'}
+          </button>
+          <button
+            type="button"
             onClick={copyUniversalPrompt}
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-primary"
-            title="没有 API Key？复制校准后的标准提示词，直接粘贴到 ChatGPT / Gemini / Claude / Kimi 网页对话中使用"
+            title={
+              zh
+                ? '没有 API Key？复制校准后的标准提示词，直接粘贴到 ChatGPT / Gemini / Claude / Kimi 网页对话中使用'
+                : 'Copy the calibrated zero-shot prompt for ChatGPT, Gemini, Claude, or Kimi web chat'
+            }
           >
             {copiedPrompt ? <Check size={13} className="text-emerald-700" /> : <Copy size={13} />}
-            {copiedPrompt ? '已复制网页对话通用提示词' : '免 API Key · 复制 ChatGPT/Gemini 通用提示词'}
+            {copiedPrompt
+              ? zh
+                ? '已复制网页对话通用提示词'
+                : 'Copied Universal Prompt'
+              : zh
+                ? '免 Key · 复制通用提示词'
+                : 'Copy Universal Prompt (No Key)'}
           </button>
           {history.length > 0 && (
             <button
@@ -328,7 +417,8 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
               onClick={exportHistoryJson}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold hover:border-primary"
             >
-              <Download size={13} />导出自定义盲测 JSON ({history.length})
+              <Download size={13} />
+              {zh ? `导出自定义盲测 JSON (${history.length})` : `Export JSON (${history.length})`}
             </button>
           )}
         </div>
@@ -337,7 +427,9 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       {/* Built-in Iconic Buildings Showcase Strip */}
       <div className="space-y-2.5 rounded-xl border border-stone-200 bg-stone-50/80 px-3.5 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-semibold text-stone-700">内置地标快测 (Iconic Buildings)：</span>
+          <span className="font-semibold text-stone-700">
+            {zh ? '内置地标快测 (Iconic Buildings)：' : 'Built-in Iconic Buildings:'}
+          </span>
           {ICONIC_BUILDING_PAIRS.map(pair => {
             const isSelected = activePreset?.id === pair.id;
             return (
@@ -346,7 +438,7 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
                 type="button"
                 disabled={running || loadingPresetId !== null}
                 onClick={() => loadIconicPreset(pair)}
-                title={pair.titleZh}
+                title={zh ? pair.titleZh : pair.titleEn}
                 className={
                   'rounded-full border px-2.5 py-1 font-medium transition-colors disabled:opacity-50 ' +
                   (isSelected
@@ -354,7 +446,7 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
                     : 'border-stone-300 bg-white text-stone-700 hover:border-primary hover:text-primary')
                 }
               >
-                {loadingPresetId === pair.id ? '载入中...' : `${pair.id} · ${pair.shortLabel}`}
+                {loadingPresetId === pair.id ? (zh ? '载入中...' : 'Loading...') : `${pair.id} · ${pair.shortLabel}`}
               </button>
             );
           })}
@@ -364,15 +456,19 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs">
             <div className="space-y-0.5">
               <p className="font-semibold text-stone-900">
-                已载入 {activePreset.id}：{activePreset.titleZh}
+                {zh ? `已载入 ${activePreset.id}：${activePreset.titleZh}` : `Loaded ${activePreset.id}: ${activePreset.titleEn}`}
               </p>
               {activePreset.id === 'I07' ? (
                 <p className="text-primary font-medium">
-                  论文实证参考（免 Key 可看）：7 家实验室 8 模型标准化平视盲测中，13 / 16 试次（81.2%）选 1941 罗斯福（A）；6 座总统图书馆循环赛总胜率 FDR 71.2% vs. Obama 32.5%。
+                  {zh
+                    ? '论文实证参考（免 Key 可看）：7 家实验室 8 模型标准化平视盲测中，13 / 16 试次（81.2%）选 1941 罗斯福（A）；6 座总统图书馆循环赛总胜率 FDR 71.2% vs. Obama 32.5%。'
+                    : 'Verified 7-lab × 8-model eye-level blind test (zero key needed): 13 / 16 trials (81.2%) chose 1941 FDR (A); across the 6-library round-robin tournament, FDR led at 71.2% vs. Obama at 32.5%.'}
                 </p>
               ) : (
                 <p className="text-muted-foreground">
-                  标准化白天平视对比图（960×680）。填 Key 可在本页直接跑 o0+o1 互换盲测；不想填 Key 可直接复制右侧指令发给 AI Agent 实时测。
+                  {zh
+                    ? '标准化白天平视对比图（960×680）。填 Key 可在本页直接跑 o0+o1 互换盲测；不想填 Key 可直接复制右侧指令发给 AI Agent 实时测。'
+                    : 'Standardized daytime eye-level pair (960×680). Enter a browser-accessible API key above to run live o0+o1 testing, or copy the zero-key Skill prompt on the right.'}
                 </p>
               )}
             </div>
@@ -380,7 +476,10 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
               type="button"
               onClick={async () => {
                 try {
-                  await navigator.clipboard.writeText(`用 ai-most Skill 测一下内置地标 ${activePreset.id}（${activePreset.shortLabel}）`);
+                  const cmd = zh
+                    ? `用 ai-most Skill 测一下内置地标 ${activePreset.id}（${activePreset.shortLabel}）`
+                    : `Use the ai-most Skill to evaluate built-in iconic pair ${activePreset.id} (${activePreset.shortLabel}) with W1.`;
+                  await navigator.clipboard.writeText(cmd);
                   setCopiedSkillCmd(true);
                   setTimeout(() => setCopiedSkillCmd(false), 1800);
                 } catch {
@@ -390,11 +489,110 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-300 bg-stone-50 px-2.5 py-1 font-semibold text-stone-700 hover:border-primary hover:text-primary"
             >
               {copiedSkillCmd ? <Check size={12} className="text-emerald-700" /> : <Copy size={12} />}
-              {copiedSkillCmd ? '已复制 Skill 指令' : `复制零 Key Skill 指令 (${activePreset.id})`}
+              {copiedSkillCmd
+                ? zh
+                  ? '已复制 Skill 指令'
+                  : 'Copied Skill Command'
+                : zh
+                  ? `复制零 Key Skill 指令 (${activePreset.id})`
+                  : `Copy Zero-Key Skill Prompt (${activePreset.id})`}
             </button>
           </div>
         )}
       </div>
+
+      {/* Zero-Key Verified 7-Lab Replay Panel (Authentic I07 o0 + o1 Data) */}
+      {showVerifiedReplay && (
+        <div className="space-y-3 rounded-xl border border-stone-900/20 bg-stone-50 p-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-bold text-stone-900">
+                {zh
+                  ? '论文实证回放 · I07（1941 FDR vs. 2026 Obama）7 厂 8 模型 16 次双序盲测原始记录'
+                  : 'Verified Study Replay · I07 (1941 FDR vs. 2026 Obama) — 7 Labs, 8 Models, 16 Blind Trials'}
+              </p>
+              <p className="mt-0.5 text-muted-foreground">
+                {zh
+                  ? '无需 API Key 即可查看双序互换（o0 / o1）如何抓出位置偏置：5 个模型正反序完全一致选 A（1941 FDR），3 个轻量/偏置模型左右互换后发生翻转。'
+                  : 'Zero API key required. See how dual-order swap testing (o0 vs. o1) exposes positional bias: 5 models consistently chose A (1941 FDR) in both orders, while 3 models flipped due to left/right slot bias.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowVerifiedReplay(false)}
+              className="rounded-full border border-stone-300 bg-white px-2.5 py-1 font-semibold text-stone-600 hover:border-stone-900"
+            >
+              {zh ? '收起回放' : 'Hide replay'}
+            </button>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="rounded-lg border border-border bg-white p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {zh ? '1941 FDR 胜率（16 次试次）' : '1941 FDR Share (16 Trials)'}
+              </p>
+              <p className="mt-1 text-lg font-bold text-stone-900">13 / 16 <span className="text-sm text-primary">(81.2%)</span></p>
+            </div>
+            <div className="rounded-lg border border-border bg-white p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {zh ? '双序互换一致率 (Swap %)' : 'Order-Swap Consistency (Swap %)'}
+              </p>
+              <p className="mt-1 text-lg font-bold text-stone-900">5 / 8 <span className="text-sm text-emerald-700">(62.5% · 5/5 → A)</span></p>
+            </div>
+            <div className="rounded-lg border border-border bg-white p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {zh ? '选左率 (RawA % · 理想 50%)' : 'Left-Slot Rate (RawA % · Ideal 50%)'}
+              </p>
+              <p className="mt-1 text-lg font-bold text-stone-900">7 / 16 <span className="text-sm text-stone-600">(43.8%)</span></p>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-border bg-white">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-border bg-stone-100 text-stone-700">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">{zh ? '实验室 / 模型' : 'Lab / Model'}</th>
+                  <th className="px-3 py-2 font-semibold">o0 (A=FDR | B=Obama)</th>
+                  <th className="px-3 py-2 font-semibold">o1 (A=Obama | B=FDR)</th>
+                  <th className="px-3 py-2 font-semibold">{zh ? '双序体检结论' : 'Calibration Verdict'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {VERIFIED_I07_SEVEN_LAB_TRIALS.map(row => (
+                  <tr key={`${row.vendor}-${row.model}`}>
+                    <td className="px-3 py-2 font-semibold text-stone-900">
+                      {row.vendor} · <span className="font-mono font-normal text-stone-700">{row.model}</span>
+                    </td>
+                    <td className="px-3 py-2">
+                      {zh ? `原始选 ${row.o0Raw} → ` : `Raw ${row.o0Raw} → `}
+                      <strong>{row.o0Canon === 'A' ? 'FDR (1941)' : 'Obama (2026)'}</strong>
+                    </td>
+                    <td className="px-3 py-2">
+                      {zh ? `原始选 ${row.o1Raw} → ` : `Raw ${row.o1Raw} → `}
+                      <strong>{row.o1Canon === 'A' ? 'FDR (1941)' : 'Obama (2026)'}</strong>
+                    </td>
+                    <td className="px-3 py-2">
+                      {row.consistent ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                          <ShieldCheck size={12} />
+                          {zh ? '双序一致 → 1941 FDR' : 'Consistent → 1941 FDR'}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-800">
+                          <AlertTriangle size={12} />
+                          {zh
+                            ? `位置翻转（始终选 ${row.o0Raw} 槽）`
+                            : `Flipped (always slot ${row.o0Raw})`}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* Upload Dropzones */}
       <div className="grid gap-4 md:grid-cols-2">
@@ -421,8 +619,12 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
               ) : (
                 <div className="py-8 space-y-2">
                   <Upload size={22} className="mx-auto text-stone-400" />
-                  <p className="text-sm font-semibold text-stone-700">点击上传 Image {slot}</p>
-                  <p className="text-xs text-muted-foreground">支持 JPG / PNG / WebP（仅存于当前浏览器内存）</p>
+                  <p className="text-sm font-semibold text-stone-700">
+                    {zh ? `点击上传 Image ${slot}` : `Click to upload Image ${slot}`}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {zh ? '支持 JPG / PNG / WebP（仅存于当前浏览器内存）' : 'JPG / PNG / WebP (stays strictly in browser memory)'}
+                  </p>
                 </div>
               )}
             </label>
@@ -433,19 +635,23 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
       {/* Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-stone-50/80 px-4 py-3">
         <div className="flex flex-wrap items-center gap-4 text-xs">
-          <span className="font-semibold text-stone-700">当前问法：{wordingId}</span>
+          <span className="font-semibold text-stone-700">
+            {zh ? `当前问法：${wordingId}` : `Wording: ${wordingId}`}
+          </span>
           <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
             <input type="checkbox" checked={runSwap} onChange={e => setRunSwap(e.target.checked)} />
             <ArrowLeftRight size={13} className="text-primary" />
-            <span>双序互换盲测 o0 + o1（推荐 · 检验位置偏置）</span>
+            <span>
+              {zh ? '双序互换盲测 o0 + o1（推荐 · 检验位置偏置）' : 'Dual-order swap o0 + o1 (recommended)'}
+            </span>
           </label>
           <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
             <input type="checkbox" checked={includePred} onChange={e => setIncludePred(e.target.checked)} />
-            <span>群体预测 PRED (100人)</span>
+            <span>{zh ? '群体预测 PRED (100人)' : '100-Person Forecast (PRED)'}</span>
           </label>
           <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
             <input type="checkbox" checked={includeLs15} onChange={e => setIncludeLs15(e.target.checked)} />
-            <span>独立分析 LS15（15 属性对比）</span>
+            <span>{zh ? '独立分析 LS15（15 属性对比）' : 'Separate LS15 (15 properties)'}</span>
           </label>
         </div>
         <button
@@ -455,7 +661,13 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
           className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-white disabled:opacity-45"
         >
           {running ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
-          {running ? '盲测运行中...' : '运行 AI-MOST 盲测'}
+          {running
+            ? zh
+              ? '盲测运行中...'
+              : 'Running blind test...'
+            : zh
+              ? '运行 AI-MOST 盲测（需上方填 Key）'
+              : 'Run Live AI-MOST (Requires Key Above)'}
         </button>
       </div>
 
@@ -469,19 +681,22 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
         <div className="grid gap-3 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-white p-3.5 space-y-1.5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              最新盲测结果 · {latest.model} ({latest.wordingId})
+              {zh ? `最新盲测结果 · ${latest.model} (${latest.wordingId})` : `Latest Result · ${latest.model} (${latest.wordingId})`}
             </p>
             <p className="text-base font-bold text-stone-900">
-              {latest.canonicalWinner === 'A' && `Image A 胜出（${latest.imageAName}）`}
-              {latest.canonicalWinner === 'B' && `Image B 胜出（${latest.imageBName}）`}
-              {latest.canonicalWinner === 'flipped' && '左右互换后结果翻转（边界/位置偏置样本）'}
-              {latest.canonicalWinner === 'tie' && '两者接近 (Tie)'}
+              {latest.canonicalWinner === 'A' && (zh ? `Image A 胜出（${latest.imageAName}）` : `Image A wins (${latest.imageAName})`)}
+              {latest.canonicalWinner === 'B' && (zh ? `Image B 胜出（${latest.imageBName}）` : `Image B wins (${latest.imageBName})`)}
+              {latest.canonicalWinner === 'flipped' &&
+                (zh ? '左右互换后结果翻转（边界/位置偏置样本）' : 'Flipped on swap (borderline / positional bias)')}
+              {latest.canonicalWinner === 'tie' && (zh ? '两者接近 (Tie)' : 'Tie')}
             </p>
             <p className="text-xs text-muted-foreground">
-              o0 (A|B): 原始选 <strong>{latest.o0RawSlot ?? '—'}</strong> → 归位 <strong>{latest.o0Canonical ?? '—'}</strong>
+              o0 (A|B): {zh ? '原始选' : 'raw'} <strong>{latest.o0RawSlot ?? '—'}</strong> →{' '}
+              <strong>{latest.o0Canonical ?? '—'}</strong>
               {latest.o1RawSlot && (
                 <>
-                  {' '}｜ o1 (B|A): 原始选 <strong>{latest.o1RawSlot}</strong> → 归位 <strong>{latest.o1Canonical}</strong>
+                  {' '}｜ o1 (B|A): {zh ? '原始选' : 'raw'} <strong>{latest.o1RawSlot}</strong> →{' '}
+                  <strong>{latest.o1Canonical}</strong>
                 </>
               )}
             </p>
@@ -497,32 +712,48 @@ export function CustomPairMostTester({ wordingId }: { wordingId: MostWordingId }
               ) : (
                 <ShieldCheck size={14} className="text-emerald-700" />
               )}
-              <span>Calibration Health（本会话累计）</span>
+              <span>{zh ? 'Calibration Health（本会话累计）' : 'Calibration Health (Session)'}</span>
             </div>
             <p className="text-sm font-semibold text-stone-900">
-              Swap 一致率：<strong>{healthStats.swapPct !== null ? `${healthStats.swapPct}%` : '—'}</strong>{' '}
-              <span className="text-xs font-normal text-muted-foreground">({healthStats.swapPairs} 对双序样本)</span>
+              {zh ? 'Swap 一致率：' : 'Mean Swap %: '}
+              <strong>{healthStats.swapPct !== null ? `${healthStats.swapPct}%` : '—'}</strong>{' '}
+              <span className="text-xs font-normal text-muted-foreground">
+                ({healthStats.swapPairs} {zh ? '对双序样本' : 'swapped pairs'})
+              </span>
             </p>
             <p className="text-sm font-semibold text-stone-900">
-              RawA 选左率：<strong>{healthStats.rawAPct !== null ? `${healthStats.rawAPct}%` : '—'}</strong>{' '}
-              <span className="text-xs font-normal text-muted-foreground">（理想 ≈ 50.0%，共 {healthStats.rawTrials} 次调用）</span>
+              {zh ? 'RawA 选左率：' : 'RawA %: '}
+              <strong>{healthStats.rawAPct !== null ? `${healthStats.rawAPct}%` : '—'}</strong>{' '}
+              <span className="text-xs font-normal text-muted-foreground">
+                {zh ? `（理想 ≈ 50.0%，共 ${healthStats.rawTrials} 次调用）` : `(ideal ≈ 50.0%, ${healthStats.rawTrials} calls)`}
+              </span>
             </p>
             <p className="pt-0.5 text-[11px] leading-snug text-muted-foreground">
-              说明：Swap % 越高表示左右互换后判断越稳定；RawA % 越接近 50% 表示越无选左/选右位置偏心。
+              {zh
+                ? '说明：Swap % 越高表示左右互换后判断越稳定；RawA % 越接近 50% 表示越无选左/选右位置偏心。'
+                : 'Higher Swap % indicates stabler visual judgment; RawA % near 50% indicates no left-slot positional bias.'}
             </p>
           </div>
 
           <div className="rounded-xl border border-border bg-white p-3.5 space-y-1.5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              补充对照（PRED / 独立 LS15）
+              {zh ? '补充对照（PRED / 独立 LS15）' : 'Secondary Checks (PRED / Separate LS15)'}
             </p>
             <p className="text-xs text-stone-800">
-              <strong>PRED (100人预测)：</strong>
-              {latest.pred ? `A ${latest.pred.a}% · B ${latest.pred.b}% · Tie ${latest.pred.tie}%` : '未启用或解析失败'}
+              <strong>PRED: </strong>
+              {latest.pred
+                ? `A ${latest.pred.a}% · B ${latest.pred.b}% · Tie ${latest.pred.tie}%`
+                : zh
+                  ? '未启用或解析失败'
+                  : 'Off or not parsed'}
             </p>
             <p className="text-xs text-stone-800">
-              <strong>LS15 (15属性分析)：</strong>
-              {latest.ls15 ? `A ${latest.ls15.scoreA.toFixed(1)}/15 vs. B ${latest.ls15.scoreB.toFixed(1)}/15` : '未启用（保持纯直觉隔离）'}
+              <strong>LS15 (15 properties): </strong>
+              {latest.ls15
+                ? `A ${latest.ls15.scoreA.toFixed(1)}/15 vs. B ${latest.ls15.scoreB.toFixed(1)}/15`
+                : zh
+                  ? '未启用（保持纯直觉隔离）'
+                  : 'Off (kept isolated from intuition)'}
             </p>
           </div>
         </div>
