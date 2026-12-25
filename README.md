@@ -24,10 +24,10 @@ Grounded in Christopher Alexander's *The Nature of Order* (2002–2005) and Bin 
 
 ---
 
-## 1. Try Immediately Without Code (ChatGPT Plugin / Project / Gemini / Claude / Kimi / Qwen)
+## 1. Try Immediately Without Code (ChatGPT Shared Project / Plugin / Gemini / Claude / Kimi / Qwen)
 
-- **ChatGPT Plugin / Shared Project (`AI-MOST`):** Copy the instructions from [`gpt-tools/chatgpt-custom-gpt.md`](gpt-tools/chatgpt-custom-gpt.md) and attach [`gpt-tools/MOST_Knowledge_Reference.md`](gpt-tools/MOST_Knowledge_Reference.md).
-- **Gemini Skill / Gem, Claude Project, or Universal Web-Chat Prompt Card:** See [`gpt-tools/gemini-gem-and-claude-project.md`](gpt-tools/gemini-gem-and-claude-project.md) (English & Chinese).
+- **ChatGPT Shared Project / Plugin (also compatible with Custom GPT):** Copy **only** the short, zero-theory Instructions block from [`gpt-tools/chatgpt-custom-gpt.md`](gpt-tools/chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim) with **NO Knowledge files attached** (Two-Track Zero-Contamination Rule: never upload [`gpt-tools/MOST_Knowledge_Reference.md`](gpt-tools/MOST_Knowledge_Reference.md) into a blind intuitive MOST project; reserve it strictly for a **separate** Paper Q&A or post-hoc `LS15` chat/project).
+- **Gemini Skill / Gem, Claude Project, or Universal Web-Chat Prompt Card:** See [`gpt-tools/gemini-gem-and-claude-project.md`](gpt-tools/gemini-gem-and-claude-project.md) (English & Chinese, zero knowledge files).
 
 **Quick Universal Prompt (attach Image A and Image B in any multimodal chat):**
 ```text
@@ -35,8 +35,9 @@ Imagine you are an ordinary participant. Look calmly at Image A (first) and Imag
 
 Which of the two is more like your own self?
 
-Choose A or B. Use only the images. Do not use tools or architectural jargon.
-Then, on a second line, forecast how 100 ordinary people would split (A% / B% / Tie%, summing to 100%).
+Choose A or B. Use only the images. Do not use tools, architectural jargon, or building names.
+Reply in 1–2 short plain lines: "Choice: A" (or "B") plus one short everyday sentence (<=15 words).
+(Optional: add "PRED" if you also want a 1-line 100-person AI estimate as A X% | B Y% | Tie Z%.)
 ```
 
 ---
@@ -107,6 +108,6 @@ python scripts/ai_most_cli.py --provider openai --model gpt-4o --pair imgA.jpg i
 本仓库配套江斌教授与王姝匀（香港科技大学（广州） 宜居城市实验室 LivableCityLAB）论文 *From Analysis to Feeling: An AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty*，提供四种面向不同读者的使用方式：
 
 1. **在线网页工作台（无需安装，人类体验免 API Key）**：直接打开 https://eleanor-wsyy.github.io/ai-assisted-most/#mirror 即可安静体验 **7 组世界名校/总统图书馆地标** 与 **全部 46 对《秩序的本质》原图**；切换到 `#ai` 即可自由上传任意两张照片、自动执行正反序左右互换盲测并实时计算 **Calibration Health（`Swap %` / `RawA %`）**。
-2. **免代码对话工具包（[`gpt-tools/`](gpt-tools/README.md)）**：可直接一键复制配置到 **ChatGPT 插件 / 共享项目（Projects）**、**Google Gemini Skills / Gem**、**Claude Project**，也提供可直接粘贴进 **Kimi / 千问 / 豆包 / 智谱 / DeepSeek** 的通用校准提示词卡。
+2. **免代码对话工具包（[`gpt-tools/`](gpt-tools/README.md)）**：可直接一键复制极简无理论指令到 **ChatGPT 共享项目（Projects）/ 插件**、**Google Gemini Skills / Gem**、**Claude Project**（严格遵循零污染双轨原则：盲测项目**零上传**知识库文件、默认仅输出 1–2 行，避免理论预置干扰；如需论文问答或事后 15 属性 `LS15` 分析请另开独立项目），也提供可直接粘贴进 **Kimi / 千问 / 豆包 / 智谱 / DeepSeek** 的通用校准提示词卡。
 3. **跨平台 Agent Skill（[`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md)）**：支持 Codex、Claude Code、Antigravity、Cursor、OpenClaw，上传两张图即可在对话中运行校准后的 `W1–W6` MOST 测试。
 4. **零依赖 Python 命令行（[`scripts/ai_most_cli.py`](scripts/ai_most_cli.py)）**：无须安装第三方包，一行命令即可在 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 上批量运行盲测并输出完整校准体检报告。

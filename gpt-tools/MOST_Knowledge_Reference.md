@@ -1,4 +1,7 @@
-# AI-MOST Knowledge Reference (Uploadable to Custom GPT / Gemini Gem / Claude Project)
+# AI-MOST Reader & Analytical `LS15` Reference (Separate Q&A / Post-Hoc `LS15` Only)
+
+> ⚠️ **DO NOT UPLOAD TO BLIND INTUITIVE MOST PROJECTS**  
+> This document is strictly for **human reading, a separate Paper Q&A assistant, or a separate post-hoc Analytical (`LS15`) Project**. **Never** attach this file to a blind intuitive MOST ChatGPT Shared Project, Custom GPT, Gemini Skill / Gem, or Claude Project: loading Christopher Alexander's theory and the 15 properties into the same context primes model attention and conflicts with our paper's zero-shot experimental protocol (Section 3.3).
 
 ## 1. Background: From Analysis to Feeling
 - **Theory:** Christopher Alexander's *The Nature of Order* (2002–2005) proposes two foundational claims:
@@ -20,9 +23,9 @@ From Alexander (2002, Book 1) and Wu (2015, Appendix B, p. 53):
 Before trusting any AI model's MOST outputs across a dataset, always verify **Calibration Health**:
 - **Ordinary-Participant Calibration Framing:** Always open with *"Imagine you are an ordinary participant..."* (omitting it caused Moonshot Kimi to answer literally as an AI software agent and invert 6/6 pilot pairs; adding it flipped the exact same weights to 6/6 convergence).
 - **Swap Counterbalancing (`o0: A|B` and `o1: B|A`):** Present every pair twice in independent stateless calls with left and right positions swapped.
-- **`Mean Swap %` (Swap Consistency):** Percentage of pairs where the model chooses the **same physical image** under both orders. Calibrated frontier models score ~80%–99% (up to 98.8% in our 19-model v14 benchmark).
-- **`RawA %` (Positional Left-Slot Rate):** Fraction of raw trials outputting slot `"A"`. Ideal zero-bias = **`50.0%`**. Values far from 50% (e.g., `64%`) reveal left-slot positional bias rather than visual judgment.
-- **Viewpoint Hygiene:** Compare matched daytime, eye-level, building-centered views whenever possible. Wide aerial shots with expansive parks or lakes can confound single-pair judgments (verified in our 1941–2026 U.S. Presidential Libraries test).
+- **`Mean Swap %` (Swap Consistency):** Percentage of pairs where the model chooses the **same physical image** under both orders. Across our 19-model, 4-benchmark v14 matrix (Table 3), `Mean Swap Consist.` spans **61.7%–93.3%** (calibrated frontier models **~80%–93%**, led by Gemini 4 Neon at **93.3%** and GPT-6.3-astra at **91.8%**, and reaching **99.5%** on single streetscape benchmarks such as Michael Diamant).
+- **`RawA %` (Positional Left-Slot Rate):** Fraction of raw trials outputting slot `"A"`. Ideal zero-bias = **`50.0%`** (frontier flagships stay within **49.1%–52.5%**). Values far from 50% (e.g., Doubao Seed 2.0 Mini at **65.1%** mean `RawA`, reaching **70.7%** on Diamant) reveal left-slot positional bias rather than visual judgment.
+- **Viewpoint Hygiene:** Compare matched daytime, eye-level, building-centered views whenever possible. Wide aerial shots with expansive parks or lakes can confound single-pair judgments (verified in our **1916–2026** U.S. Presidential Libraries test spanning six façades from 1916 Hayes to 2026 Obama).
 
 ## 4. Alexander's 15 Fundamental Properties (For Optional Post-Hoc `LS15` Only)
 *Do NOT invoke these while making intuitive `SIM1` or `PRED` judgments.*

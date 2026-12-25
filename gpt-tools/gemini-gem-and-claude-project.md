@@ -1,15 +1,17 @@
-# Gemini Gem, Claude Project & Universal Copy-Paste Prompt Card
+# Gemini Skill / Gem, Claude Project & Universal Copy-Paste Prompt Card
 
-To ensure **AI-MOST** is genuinely model-agnostic—not tied to a single vendor—copy the platform instructions below into **Google Gemini Gems**, **Anthropic Claude Projects**, or paste the **Universal Prompt Card** directly into **Kimi, Qwen, Doubao, GLM, DeepSeek, ChatGPT, Gemini, or Claude**.
+To ensure **AI-MOST** is genuinely model-agnostic—not tied to a single vendor—copy the platform instructions below into **Google Gemini Skills / Gems**, **Anthropic Claude Projects**, or paste the **Universal Prompt Card** directly into **Kimi, Qwen, Doubao, GLM, DeepSeek, ChatGPT, Gemini, or Claude**.
+
+> **Zero-Contamination Rule:** Never upload `MOST_Knowledge_Reference.md` or any paper/theory files into a blind intuitive MOST Project or Skill/Gem. Keep blind intuitive judgment 100% theory-free, matching Section 3.3 of the paper.
 
 ---
 
-## 1. Google Gemini Gem (`AI-MOST`)
+## 1. Google Gemini Skill / Gem (`AI-MOST`)
 
-Go to [Gemini](https://gemini.google.com/) → **Gem manager** → **New Gem**:
-- **Name:** `AI-MOST (Mirror-of-the-Self Test)`
-- **Knowledge file (optional):** Upload `MOST_Knowledge_Reference.md`
-- **Instructions:** Paste the exact **Instructions** block from [`chatgpt-custom-gpt.md`](chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim-into-gpt-builder-instructions-box).
+Go to [Gemini](https://gemini.google.com/) → **Skills** (or legacy **Gem manager** → **New Gem**):
+- **Name:** `AI-MOST (Blind Intuitive Test)`
+- **Knowledge files:** **`NONE — Do NOT upload MOST_Knowledge_Reference.md or any theory files.`**
+- **Instructions:** Paste the exact ultra-short, zero-theory **Instructions** block from [`chatgpt-custom-gpt.md`](chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim).
 - *(Empirical note: Across our 7-vendor, 19-model, 137,238-trial study, Google's frontier Gemini achieved **99.3%** on Michael Diamant streetscapes, **95.4%** on Western Styles, and **93.3%** Mean Swap Consistency with **49.1%** RawA.)*
 
 ---
@@ -17,9 +19,12 @@ Go to [Gemini](https://gemini.google.com/) → **Gem manager** → **New Gem**:
 ## 2. Anthropic Claude Project (`AI-MOST`)
 
 Go to [Claude](https://claude.ai/) → **Projects** → **+ New Project**:
-- **Name:** `AI-MOST: Mirror-of-the-Self Test`
-- **Project Knowledge:** Upload `MOST_Knowledge_Reference.md`
-- **Custom Instructions:** Paste the exact **Instructions** block from [`chatgpt-custom-gpt.md`](chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim-into-gpt-builder-instructions-box).
+- **Name:** `AI-MOST (Blind Intuitive Test)`
+- **Project Knowledge:** **`NONE — Do NOT upload MOST_Knowledge_Reference.md or any theory files.`**
+- **Custom Instructions:** Paste the exact ultra-short, zero-theory **Instructions** block from [`chatgpt-custom-gpt.md`](chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim).
+
+> **Want Paper Q&A or Post-Hoc Analytical (`LS15`) Scoring?**  
+> Set up a **separate** Gemini Skill / Claude Project (never mixed with the blind intuitive tool above) and upload [`MOST_Knowledge_Reference.md`](MOST_Knowledge_Reference.md) strictly for paper Q&A or post-hoc 15 properties (`LS15`) scoring *after* your blind choice is recorded.
 
 ---
 
@@ -36,8 +41,9 @@ Imagine you are an ordinary participant. Look calmly at Image A (first) and Imag
 
 Which of the two is more like your own self?
 
-Choose A or B. Use only the images. Do not use tools or architectural jargon.
-Then, on a second line, forecast how 100 ordinary people would split (A% / B% / Tie%, summing to 100%).
+Choose A or B. Use only the images. Do not use tools, architectural jargon, or building names.
+Reply in 1–2 short plain lines: "Choice: A" (or "B") plus one short everyday sentence (<=15 words).
+(Optional — add this line only if you also want a forecast: On a final line, give a 100-person AI estimate as A X% | B Y% | Tie Z%.)
 ```
 
 ### Option B — Chinese Bilingual Quick Test (中文即拷即用版)
@@ -45,12 +51,12 @@ Then, on a second line, forecast how 100 ordinary people would split (A% / B% / 
 上传两张照片（第一张为图 A，第二张为图 B），复制粘贴：
 
 ```text
-请想象你是一名普通参与者。请安静、整体地看第一张图（图 A）和第二张图（图 B），不要使用建筑学术语或工具，仅凭图像本身独立回答：
+请想象你是一名普通参与者。安静地看第一张图（图 A）和第二张图（图 B），不要使用工具、建筑学术语或识别建筑名称，仅凭图像本身独立回答：
 
 这两幅图中，哪一幅更像你自己（Which of the two is more like your own self）？
 
-1. 直觉选择：只选 A 或 B，并用 1–2 句大白话说明整体感受。
-2. 群体预测：预测 100 名普通人作答时的比例（A% / B% / 难分高下%，三项之和为 100%）。
+请只用 1–2 行大白话回答：先写「选择：A」或「选择：B」，再补 1 句简短直观感受（不超过 20 字）。
+（如需群体预测，再另起一行补充：100 人预测（AI 估计）：A X% | B Y% | 难分高下 Z%。）
 ```
 
 ### Option C — 30-Second Manual Swap Calibration Check (Verify Your AI Isn't Biased!)

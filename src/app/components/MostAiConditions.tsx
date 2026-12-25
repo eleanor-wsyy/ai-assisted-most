@@ -28,7 +28,7 @@ export type ConditionResult = {
 
 const SIM30_ATTEMPTS = 30;
 const labels = {
-  ls15: { en: 'Method 1 · LS15 (15-property score)', zh: '方法 1 · LS15（15 项活力结构评分）' },
+  ls15: { en: 'Method 1 · LS15 (15 properties score)', zh: '方法 1 · LS15（15 项活力结构评分）' },
   sim1: { en: 'Method 2 · Simulated individual (Pretending)', zh: '方法 2 · 模拟单一个人选择（Pretending）' },
   pred: { en: 'Method 3 · Average human forecast (Predicting)', zh: '方法 3 · 预测平均人/整个人类分布（Predicting）' },
   sim30: { en: 'Method 2b · 30 repeated individual runs', zh: '方法 2b · 30 次独立模拟个人聚合' },
@@ -60,18 +60,21 @@ export function promptFor(condition: MostLocalAiCondition, language: 'en' | 'zh'
   const role = condition === 'ls15'
     ? `Score each ${target} separately using the 15 properties of living structure. Do not make a personal or population preference judgment.`
     : condition === 'pred'
-      ? `Predict the distribution of responses from 100 ordinary people answering (${wordingId}): "${questionText}" This is a population forecast (predicting the average human / whole humanity distribution), not your own preference.`
-      : `Imagine you are an ordinary participant. Answer (${wordingId}) independently: "${questionText}" Give one spontaneous, calm intuitive individual response (pretending to be a single ordinary participant).`;
+      ? `Predict the distribution of responses from 100 ordinary people answering independently: "${questionText}" This is a population forecast (predicting the average human / whole humanity distribution), not your own preference.`
+      : `Imagine you are an ordinary participant. Answer independently: "${questionText}" Give one spontaneous, calm intuitive individual response (pretending to be a single ordinary participant).`;
   const output = condition === 'pred'
     ? '{"predicted_a_count": integer, "predicted_b_count": integer, "predicted_tie_count": integer} (counts must sum to 100)'
     : condition === 'ls15'
       ? '{"scores_a": [15 numbers from 0 to 1], "scores_b": [15 numbers from 0 to 1]}'
       : '{"choice": "A" | "B" | "tie", "rationale": "one short sentence"}';
-  const propertyDefinitions = livingProperties.map(property => `${property.n}. ${language === 'zh' ? property.tZh : property.tEn}: ${language === 'zh' ? property.quoteZh : property.quoteEn}`).join('\n');
   const input = objects
-    ? `Compare the two objects in the single supplied book-example image: A is ${objects[0]}; B is ${objects[1]}.`
-    : 'Image A and Image B are the supplied book-example images.';
-  return `You are running a controlled Mirror of the Self Test comparison. ${role}\n${input} Do not use any human participant's choice. Do not claim subjective experience, measured calibration, or certainty. ${condition === 'ls15' ? `For each ${target}, score each property from 0 (not evident) to 1 (clearly evident), based only on visible evidence. The 15 equally weighted properties are:\n${propertyDefinitions}\nThe application sums the 15 scores and derives the choice.` : ''} Respond only as JSON in ${lang}: ${output}`;
+    ? `Compare the two objects in the single supplied image: A is ${objects[0]}; B is ${objects[1]}.`
+    : 'Image A (first) and Image B (second) are the two supplied images.';
+  if (condition === 'ls15') {
+    const propertyDefinitions = livingProperties.map(property => `${property.n}. ${language === 'zh' ? property.tZh : property.tEn}: ${language === 'zh' ? property.quoteZh : property.quoteEn}`).join('\n');
+    return `${role}\n${input} Do not use any human participant's choice. Do not claim subjective experience, measured calibration, or certainty. For each ${target}, score each property from 0 (not evident) to 1 (clearly evident), based only on visible evidence. The 15 equally weighted properties are:\n${propertyDefinitions}\nThe application sums the 15 scores and derives the choice. Respond only as JSON in ${lang}: ${output}`;
+  }
+  return `${role}\n${input} Use only the images. Do not use tools, outside knowledge, or architectural jargon. Do not use any human participant's choice. Do not claim subjective experience, measured calibration, or certainty. Respond only as JSON in ${lang}: ${output}`;
 }
 
 function promptIdFor(condition: MostLocalAiCondition, wordingId: MostWordingId): string {

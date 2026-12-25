@@ -1,4 +1,7 @@
-# AI-MOST Research & Calibration Protocol (v13)
+# AI-MOST Research & Calibration Protocol (v14)
+
+> ⚠️ **DO NOT READ THIS FILE BEFORE FINISHING BLIND `SIM1` / `PRED`**  
+> This reference contains Christopher Alexander's 15 properties, optional `W2–W6` wordings, and empirical v14 benchmark findings. Agents must load it strictly on demand **only after** intuitive `SIM1` (and `PRED`) choices are locked—or for post-hoc `LS15` audits and methodology Q&A.
 
 Grounded in Christopher Alexander's *The Nature of Order* (2002–2005), Wu (2015, Appendix B), and Bin Jiang's *Living Structure + AI* framework (Jiang 2025, 2026).
 
@@ -55,6 +58,6 @@ Source: Alexander (2002, Book 1) & Wu (2015, Appendix B, p. 53).
 Just as Alexander required a human observer to be calmed and calibrated as a scientific measuring instrument before running MOST, any AI endpoint must pass **Calibration Health** checks before its substantive choices are trusted:
 
 - **Dual-Order Swap Counterbalancing (`o0` and `o1`):** Present every pair twice in independent stateless calls—once in original order (`o0: Left = A, Right = B`) and once swapped (`o1: Left = B, Right = A`).
-- **`Swap Consistency %`:** Percentage of pairs where the model selects the **same physical image** under both `o0` and `o1`. Frontier calibrated models typically achieve **80%–93%+** (`Gemini 4 Neon 93.3%`, `GPT-6.3-astra 91.8%`, `GPT-6.1-sol 87.5%`, `Qwen 4 Max 80.2%`, `Kimi K3.1 Pro 79.7%`).
-- **`RawA %` (Positional Left-Slot Rate):** Fraction of all raw trials (`o0` + `o1`) where the model outputs literal slot `"A"` (left). A perfectly unbiased instrument scores **`50.0%`**. Values far from `50%` (e.g., `> 60%` or `< 40%`, such as `Doubao Seed 2.0 Mini` at `64.4%`) indicate positional bias rather than visual judgment.
-- **Photographic Viewpoint Control:** Compare buildings under matched daytime eye-level framing whenever possible. Wide aerial park/lake views can artificially inflate lower-wholeness monuments relative to building-centered façades (demonstrated in our U.S. Presidential Library 1916–2026 contrast).
+- **`Swap Consistency %`:** Percentage of pairs where the model selects the **same physical image** under both `o0` and `o1`. Across our 19-model, 4-benchmark v14 matrix (Table 3), `Mean Swap Consist.` spans **61.7%–93.3%**, with calibrated frontier models achieving **~80%–93%** (`Gemini 4 Neon 93.3%`, `GPT-6.3-astra 91.8%`, `GPT-6.1-sol 87.5%`, `Qwen 4 Max 79.8%`, `Kimi K3.1 Pro 79.6%`) and reaching **99.5%** on single streetscape benchmarks such as Michael Diamant (`Gemini 4 Neon`).
+- **`RawA %` (Positional Left-Slot Rate):** Fraction of all raw trials (`o0` + `o1`) where the model outputs literal slot `"A"` (left). A perfectly unbiased instrument scores **`50.0%`** (v14 frontier flagships stay within **49.1%–52.5%**: `Gemini 4 Neon 49.1%`, `Qwen 4 Max 50.1%`, `GPT-6.3-astra 50.4%`). Values far from `50%` (e.g., `> 60%` or `< 40%`, such as `Doubao Seed 2.0 Mini` at **65.1%** mean `RawA` and **70.7%** on Diamant, with **61.7%** mean swap consistency) indicate positional bias rather than visual judgment.
+- **Photographic Viewpoint Control:** Compare buildings under matched daytime eye-level framing whenever possible. Wide aerial park/lake views can artificially inflate lower-wholeness monuments relative to building-centered façades (demonstrated in our U.S. Presidential Libraries **1916–2026** contrast spanning six façades from 1916 Hayes to 2026 Obama).
