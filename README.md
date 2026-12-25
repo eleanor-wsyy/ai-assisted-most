@@ -56,20 +56,20 @@ See [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md) and [`r
 
 ---
 
-## 3. Run the Interactive Web Workbench Locally (or Use Live GitHub Pages)
+## 3. Run the Interactive Companion Exhibit Locally (or Use Live GitHub Pages)
 
-Try it immediately online at **https://eleanor-wsyy.github.io/ai-assisted-most/**, or run locally with Node.js 22+:
+Try it immediately online at **https://eleanor-wsyy.github.io/ai-assisted-most/** (100% zero API key, bilingual `EN | 中文`), or run locally with Node.js 22+:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-- **`#mirror` (Human Experience — Zero API Key):** Calmly compare **7 Iconic Buildings (`I01–I07`)**, the **6-pair Classic Book Sample**, or **all 46 *The Nature of Order* Book Pairs (`A01–A16`, `B01–B30`)** yourself, and compare your selections with Alexander's book direction, Jiang (2025) Beautimeter 15 properties scores, and verified 7-lab results.
-- **`#ai` (Multi-Vendor AI Workbench):**
-  - **Custom 2-Photo Upload + Built-in Iconic Buildings (`I01–I07`):** Load any of 7 curated open-license landmark pairs (*MIT Dome vs. Simmons Hall*, *Harvard vs. Yale*, *Stanford vs. UChicago*, *UCLA vs. UCSD Geisel*, *Columbia vs. NYU*, *UW vs. Caltech*, *1941 FDR vs. 2026 Obama*) in one click—or upload any two of your own photos—and run automatic **dual-order swap-counterbalanced (`o0: A|B` + `o1: B|A`)** blind testing with live **Calibration Health (`Mean Swap %` and `RawA %`)**, optional `PRED` forecast, optional separate `LS15` 15 properties audit, and JSON export.
-  - **1-Click Vendor Presets:** Preconfigured endpoints for **OpenAI GPT**, **Google Gemini**, **Moonshot Kimi**, **Alibaba Qwen**, **ByteDance Doubao**, and **Zhipu GLM** (API keys stay solely in browser memory).
-  - **46 Built-in Alexander / Beautimeter Pairs (`A01–A16`, `B01–B30`):** Compare `SIM1`, `PRED`, `SIM30`, and `LS15` with CSV/JSON export.
+- **`#mirror` (Human MOST Experience — Zero API Key):** Calmly compare **7 Iconic Buildings (`I01–I07`)**, the **6-pair Classic Book Sample**, or **all 46 *The Nature of Order* Book Pairs (`A01–A16`, `B01–B30`)** yourself, and compare your selections with Alexander's book direction, Jiang (2025) Beautimeter 15 properties scores, and verified 7-lab results.
+- **`#ai` (Skill Download & 7-Lab Study Exhibit — Zero API Key):**
+  - **1-Click Standalone Skill Download (`ai-most-skill.zip`, 19 KB):** Download the self-contained Agent Skill with the post-judgment HTML visual comparison card renderer (`render_most_card.py`) and zero-dependency CLI (`ai_most_cli.py`).
+  - **Verified 7-Lab × 8-Model `I07` Dual-Order Audit Replay:** Inspect all 16 real blind `o0`/`o1` trials on *1941 FDR Library vs. 2026 Obama Center* (`13/16 = 81.2%` FDR, swap consistency, and slot-bias flips) without configuring any API key.
+  - **7 Built-in Iconic Buildings (`I01–I07`) Preview & 1-Click Prompt Copy:** Preview *MIT Dome vs. Simmons Hall*, *Harvard vs. Yale*, *Stanford vs. UChicago*, *UCLA vs. UCSD Geisel*, *Columbia vs. NYU*, *UW vs. Caltech*, and *1941 FDR vs. 2026 Obama*, and copy the calibrated zero-theory prompt for any chat model. *(For automated `o0/o1` multi-vendor API batches on your own photos, use the standalone Agent Skill or `scripts/ai_most_cli.py` below—eliminating browser CORS errors.)*
 - **Static Deployment (`npm run build`):** Configured with relative `base: './'` for instant GitHub Pages hosting.
 
 ---
@@ -107,7 +107,7 @@ python scripts/ai_most_cli.py --provider openai --model gpt-4o --pair imgA.jpg i
 
 本仓库配套江斌教授与王姝匀（香港科技大学（广州） 宜居城市实验室 LivableCityLAB）论文 *From Analysis to Feeling: An AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty*，提供四种面向不同读者的使用方式：
 
-1. **在线网页工作台（无需安装，人类体验免 API Key）**：直接打开 https://eleanor-wsyy.github.io/ai-assisted-most/#mirror 即可安静体验 **7 组世界名校/总统图书馆地标** 与 **全部 46 对《秩序的本质》原图**；切换到 `#ai` 即可自由上传任意两张照片、自动执行正反序左右互换盲测并实时计算 **Calibration Health（`Swap %` / `RawA %`）**。
-2. **免代码对话工具包（[`gpt-tools/`](gpt-tools/README.md)）**：可直接一键复制极简无理论指令到 **ChatGPT 共享项目（Projects）/ 插件**、**Google Gemini Skills / Gem**、**Claude Project**（严格遵循零污染双轨原则：盲测项目**零上传**知识库文件、默认仅输出 1–2 行，避免理论预置干扰；如需论文问答或事后 15 属性 `LS15` 分析请另开独立项目），也提供可直接粘贴进 **Kimi / 千问 / 豆包 / 智谱 / DeepSeek** 的通用校准提示词卡。
-3. **跨平台 Agent Skill（[`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md)）**：支持 Codex、Claude Code、Antigravity、Cursor、OpenClaw，上传两张图即可在对话中运行校准后的 `W1–W6` MOST 测试。
-4. **零依赖 Python 命令行（[`scripts/ai_most_cli.py`](scripts/ai_most_cli.py)）**：无须安装第三方包，一行命令即可在 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 上批量运行盲测并输出完整校准体检报告。
+1. **在线伴随展厅（无需安装，全程免 API Key、支持 `EN | 中文` 切换）**：直接打开 https://eleanor-wsyy.github.io/ai-assisted-most/#mirror 即可安静体验 **7 组世界名校/总统图书馆地标** 与 **全部 46 对《秩序的本质》原图**；切换到 `#ai` 可免 Key 查看论文 `I07`（1941 罗斯福 vs. 2026 奥巴马）7 厂 8 模型 16 次真实双序盲测实证展板、预览 7 组地标并一键下载独立 Skill。
+2. **免代码对话工具包（[`gpt-tools/`](gpt-tools/README.md)）**：可直接一键复制极简无理论指令到 **ChatGPT 共享项目（Projects）/ 插件**、**Google Gemini Skills / Gem**、**Claude Project**（严格遵循零污染双轨原则：盲测项目**零上传**知识库文件、默认仅输出 1–2 行，避免理论预置干扰；如需论文问答或事后 15 属性 `LS15` 分析请另开独立项目；建议使用旗舰多模态模型），也提供可直接粘贴进 **Kimi / 千问 / 豆包 / 智谱 / DeepSeek** 的通用校准提示词卡。
+3. **独立可下载跨平台 Agent Skill（[下载 `ai-most-skill.zip`（19 KB）](https://eleanor-wsyy.github.io/ai-assisted-most/downloads/ai-most-skill.zip) / [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md)）**：支持 Antigravity、Claude Code、Codex、Cursor、OpenClaw，解压后上传两张图即可在对话中运行零污染 `W1–W6` MOST 测试，并支持判断锁定后生成极简中英双语 HTML 视觉对比卡片（`render_most_card.py`）。
+4. **零依赖 Python 命令行（[`scripts/ai_most_cli.py`](scripts/ai_most_cli.py)）**：无须安装第三方包，一行命令即可在 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 上批量运行自动双序互换（`o0/o1`）盲测并输出完整校准健康度（`Mean Swap %` / `RawA %`）报告。
