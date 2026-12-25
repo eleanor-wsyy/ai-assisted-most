@@ -46,8 +46,6 @@ def build_html(
     pred: tuple[int, int, int] | None,
     swap_o0: str | None,
     swap_o1: str | None,
-    ls15_a: float | None,
-    ls15_b: float | None,
 ) -> str:
     c = choice.strip().upper()
     if c not in {"A", "B", "TIE"}:
@@ -82,18 +80,9 @@ def build_html(
           <div class="meta-sub">A {pa}% &nbsp;&middot;&nbsp; B {pb}% &nbsp;&middot;&nbsp; Tie {pt}%</div>
         </div>"""
 
-    ls15_block = ""
-    if ls15_a is not None and ls15_b is not None:
-        ls15_block = f"""
-        <div class="meta-card">
-          <div class="meta-k" data-en="Separate Post-Hoc LS15 (15 properties)" data-zh="独立事后分析 LS15（15 属性）">Separate Post-Hoc LS15 (15 properties)</div>
-          <div class="meta-v">A {ls15_a:.1f} / 15 &nbsp;vs.&nbsp; B {ls15_b:.1f} / 15</div>
-          <div class="meta-sub" data-en="Computed strictly after intuitive choice" data-zh="在直觉判断锁定后独立打分">Computed strictly after intuitive choice</div>
-        </div>"""
-
     secondary_grid = ""
-    if pred_block or swap_block or ls15_block:
-        secondary_grid = f'<section class="meta-grid">{pred_block}{swap_block}{ls15_block}</section>'
+    if pred_block or swap_block:
+        secondary_grid = f'<section class="meta-grid">{pred_block}{swap_block}</section>'
 
     esc_feeling = html.escape(feeling)
     esc_a = html.escape(label_a)
@@ -383,8 +372,6 @@ def main() -> None:
     parser.add_argument("--pred", default=None, help="Optional 100-person forecast as A,B,Tie (e.g. 84,11,5)")
     parser.add_argument("--swap-o0", default=None, help="Optional canonical choice from o0 (A|B)")
     parser.add_argument("--swap-o1", default=None, help="Optional canonical choice from o1 (B|A)")
-    parser.add_argument("--ls15-a", type=float, default=None, help="Optional post-hoc LS15 score for A (out of 15)")
-    parser.add_argument("--ls15-b", type=float, default=None, help="Optional post-hoc LS15 score for B (out of 15)")
     parser.add_argument("--out", required=True, help="Output HTML file path")
     args = parser.parse_args()
 
@@ -400,8 +387,6 @@ def main() -> None:
         pred=parse_pred(args.pred),
         swap_o0=args.swap_o0,
         swap_o1=args.swap_o1,
-        ls15_a=args.ls15_a,
-        ls15_b=args.ls15_b,
     )
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)

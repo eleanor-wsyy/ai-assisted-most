@@ -87,11 +87,11 @@ export function MostAiWorkbench() {
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
             {zh ? (
               <>
-                配套江斌教授与王姝匀论文的 <strong>19 KB 独立技能包</strong>：解压装入 Antigravity、Claude Code、Codex、Cursor 或 OpenClaw 后，无需任何 API Key，直接把两张建筑或街道照片拖进旗舰模型对话框，即可运行<strong>零理论污染的纯盲测 MOST</strong>，并一键生成双图并排交互式视觉卡片。
+                配套江斌教授与王姝匀论文的 <strong>7 KB 物理零污染独立技能包</strong>：解压装入 Antigravity、Claude Code、Codex、Cursor 或 OpenClaw（或直接拖进 Agent 任务框）后，无需任何 API Key，直接传两张建筑或街道照片即可运行<strong>纯盲测 MOST</strong>，并按需生成双图并排交互式视觉卡片。包内零理论文档、零 15 属性列表，从物理上彻底杜绝预置污染。
               </>
             ) : (
               <>
-                Accompanying Jiang &amp; Wang&apos;s CEUS study: a <strong>19 KB standalone skill bundle</strong> for Antigravity, Claude Code, Codex, Cursor, and OpenClaw. Drop any two daytime building or street photos into a flagship model chat—<strong>zero API key required</strong>—for zero-contamination blind MOST and an optional interactive HTML visual comparison card.
+                Accompanying Jiang &amp; Wang&apos;s CEUS study: a <strong>7 KB physically zero-contamination skill bundle</strong> for Antigravity, Claude Code, Codex, Cursor, and OpenClaw. Drop any two daytime building or street photos into a flagship model chat—<strong>zero API key required</strong>—for unprimed blind MOST and an optional interactive HTML visual comparison card. Contains zero theory files or rubrics based on the 15 properties by design.
               </>
             )}
           </p>
@@ -104,7 +104,7 @@ export function MostAiWorkbench() {
             className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary"
           >
             <Download size={15} />
-            {zh ? '一键下载独立 Skill (.zip · 19 KB)' : 'Download Standalone Skill (.zip · 19 KB)'}
+            {zh ? '一键下载独立 Skill (.zip · 7 KB)' : 'Download Standalone Skill (.zip · 7 KB)'}
           </a>
           <a
             href="#mirror"
@@ -128,16 +128,16 @@ export function MostAiWorkbench() {
           <div className="rounded-xl border border-border bg-white p-4 space-y-1.5">
             <span className="font-mono text-[11px] font-bold text-primary">01</span>
             <p className="font-semibold text-stone-900">
-              {zh ? '下载并解压 19 KB 技能包' : 'Download & Unzip (19 KB)'}
+              {zh ? '下载并解压 7 KB 零污染技能包' : 'Download & Unzip (7 KB Zero-Theory)'}
             </p>
             <p className="leading-relaxed text-muted-foreground">
               {zh ? (
                 <>
-                  解压 <code>ai-most/</code> 到 <code>.agents/skills/</code> 或 <code>.claude/skills/</code>，内含 <code>SKILL.md</code>、可视化卡片生成器与零依赖 CLI。
+                  解压 <code>ai-most/</code> 到 <code>.agents/skills/</code> 或 <code>.claude/skills/</code>，仅含纯盲测 <code>SKILL.md</code> 与可视化卡片脚本，物理隔离所有理论文档。
                 </>
               ) : (
                 <>
-                  Place <code>ai-most/</code> inside <code>.agents/skills/</code> or <code>.claude/skills/</code>. Includes <code>SKILL.md</code>, HTML card renderer, and zero-dependency CLI.
+                  Place <code>ai-most/</code> inside <code>.agents/skills/</code> or <code>.claude/skills/</code>. Contains only theory-free <code>SKILL.md</code> and the HTML card renderer—physically isolated from theory docs.
                 </>
               )}
             </p>
@@ -161,11 +161,11 @@ export function MostAiWorkbench() {
             <p className="leading-relaxed text-muted-foreground">
               {zh ? (
                 <>
-                  盲测锁定后，可随时让 Skill 调用内置 <code>render_most_card.py</code> 生成单文件双语并排视觉对比卡，或独立运行 <code>PRED</code> / 事后 <code>LS15</code>。
+                  盲测锁定后，可随时让 Skill 调用内置 <code>render_most_card.py</code> 生成单文件双语并排视觉对比卡；如需 15 属性分析请另开独立对话。
                 </>
               ) : (
                 <>
-                  Strictly after blind judgment is locked, invoke the bundled <code>render_most_card.py</code> for a standalone bilingual visual card, or request <code>PRED</code> / post-hoc <code>LS15</code>.
+                  Strictly after blind judgment is locked, invoke the bundled <code>render_most_card.py</code> for a standalone bilingual visual card; run optional analytical audits in a separate chat.
                 </>
               )}
             </p>
@@ -390,17 +390,17 @@ export function MostAiWorkbench() {
           <Terminal size={15} className="text-primary" />
           <span>
             {zh
-              ? '科研批量双序盲测：零依赖 Python CLI（已打包在 ai-most-skill.zip 内）'
-              : 'Batch Research Audits: Zero-Dependency Python CLI (Bundled in ai-most-skill.zip)'}
+              ? '科研批量双序盲测：零依赖 Python CLI（独立维护在 GitHub 仓库 scripts/，与盲测 Skill 物理隔离）'
+              : 'Batch Research Audits: Zero-Dependency Python CLI (In Repo scripts/, Physically Isolated from Blind Skill ZIP)'}
           </span>
         </div>
         <p className="leading-relaxed text-muted-foreground">
           {zh
-            ? '需要跨 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 跑无状态双序盲测（绕开浏览器跨域限制，自动输出 Swap % 与 RawA %）？直接在终端一行命令运行：'
-            : 'For large-scale stateless dual-order runs across GPT, Gemini, Claude, Kimi, Qwen, Doubao, or GLM (zero browser CORS limits, full Calibration Health report):'}
+            ? '需要跨 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 跑无状态双序盲测（绕开浏览器跨域限制，自动输出 Swap % 与 RawA %）？克隆或下载公开仓库后直接在终端一行命令运行：'
+            : 'For large-scale stateless dual-order runs across GPT, Gemini, Claude, Kimi, Qwen, Doubao, or GLM (zero browser CORS limits, full Calibration Health report), run from the repository:'}
         </p>
         <pre className="overflow-x-auto rounded-lg border border-border bg-white px-3.5 py-2.5 font-mono text-[11px] text-stone-800">
-{`python3 ai-most/scripts/ai_most_cli.py --provider gemini --model gemini-2.5-flash --pair imgA.jpg imgB.jpg --wording W1`}
+{`python3 scripts/ai_most_cli.py --provider gemini --model gemini-2.5-flash --pair imgA.jpg imgB.jpg --wording W1`}
         </pre>
       </section>
     </main>

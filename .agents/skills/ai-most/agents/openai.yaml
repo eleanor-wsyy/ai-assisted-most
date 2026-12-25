@@ -1,4 +1,4 @@
 interface:
-  display_name: "AI-MOST (Mirror-of-the-Self Test)"
-  short_description: "Run calibrated zero-shot Mirror-of-the-Self Tests (W1–W6, SIM1/PRED/LS15 & Swap Calibration Health) on image pairs"
-  default_prompt: "Use $ai-most to compare these two images with calibrated W1 MOST (SIM1 + PRED) and keep analysis separate."
+  display_name: "AI-MOST (Blind Intuitive Test)"
+  short_description: "Run a zero-theory blind A/B visual Mirror-of-the-Self Test (W1) with an optional bilingual HTML comparison card"
+  default_prompt: "Use $ai-most to compare these two images with a calm ordinary-participant W1 intuitive choice."
