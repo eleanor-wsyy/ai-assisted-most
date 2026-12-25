@@ -1,8 +1,9 @@
 # AI-MOST: AI-Assisted Mirror-of-the-Self Test
 
-> **Live Web Workbench (Zero Install, Zero API Key Required for Human Experience):**
-> - **Human MOST Experience (`#mirror` — 7 Iconic Buildings + All 46 *The Nature of Order* Book Pairs):** https://eleanor-wsyy.github.io/ai-assisted-most/#mirror
-> - **AI Workbench (`#ai` — Custom 2-Photo Upload, Calibration Health `Swap %` / `RawA %`, & Skill Guide):** https://eleanor-wsyy.github.io/ai-assisted-most/
+> **Quick Links (Zero Install / 1-Click Download):**
+> - **Download Standalone Agent Skill (`ai-most-skill.zip`, ~15 KB):** https://github.com/eleanor-wsyy/ai-assisted-most/releases/latest/download/ai-most-skill.zip *(mirror: https://eleanor-wsyy.github.io/ai-assisted-most/downloads/ai-most-skill.zip — works in Antigravity, Claude Code, Codex, Cursor, OpenClaw)*
+> - **Human MOST Experience (`#mirror` — Zero API Key, 7 Iconic Buildings + All 46 *The Nature of Order* Book Pairs):** https://eleanor-wsyy.github.io/ai-assisted-most/#mirror
+> - **AI Workbench (`#ai` — Zero-Key 7-Lab Replay, Custom 2-Photo Blind Swap Audit, & Skill Download):** https://eleanor-wsyy.github.io/ai-assisted-most/
 
 Open-source skill, no-code AI tools, interactive web workbench, and blind swap-counterbalanced CLI accompanying:
 
@@ -17,16 +18,16 @@ Grounded in Christopher Alexander's *The Nature of Order* (2002–2005) and Bin 
 
 | Audience | Tool | Setup | Location |
 | --- | --- | --- | --- |
-| **Zero-Install Browser Experience (Human + AI)** | **Live Web Workbench** (`#mirror` zero-key 46 book pairs + 7 iconic buildings; `#ai` custom 2-photo blind `o0+o1` audit) | Open directly in browser (no backend, keys stay in browser memory) | [Live Site](https://eleanor-wsyy.github.io/ai-assisted-most/) / `src/` |
-| **Everyday Readers / Architects (Zero Coding)** | **ChatGPT Plugin / Shared Project**, **Gemini Skill / Gem**, **Claude Project**, or **Universal Prompt Card** (works in Kimi/Qwen/Doubao/GLM/DeepSeek too) | 10–60 sec copy-paste | [`gpt-tools/`](gpt-tools/README.md) |
-| **AI Coding Agents** (Codex, Claude Code, Antigravity, Cursor, OpenClaw) | **Cross-Platform Agent Skill (`$ai-most`)** | Open this folder & attach 2 images | [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md) |
+| **AI Coding Agents** (Antigravity, Claude Code, Codex, Cursor, OpenClaw) | **Standalone Agent Skill (`ai-most-skill.zip`, 15 KB)** | Unzip into `.agents/skills/` (or `.claude/skills/`) & drop 2 images | [Download ZIP](https://github.com/eleanor-wsyy/ai-assisted-most/releases/latest/download/ai-most-skill.zip) / [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md) |
+| **Zero-Install Browser Experience (Human + AI)** | **Live Web Workbench** (`#mirror` zero-key 46 book pairs + 7 iconic buildings; `#ai` zero-key 7-lab replay + custom 2-photo audit) | Open directly in browser (no backend, keys stay in browser memory) | [Live Site](https://eleanor-wsyy.github.io/ai-assisted-most/) / `src/` |
+| **Everyday Readers / Architects (Zero Coding)** | **ChatGPT Shared Project / Plugin**, **Gemini Skill / Gem**, **Claude Project**, or **Universal Prompt Card** (flagship models recommended) | 10–60 sec copy-paste (0 knowledge files) | [`gpt-tools/`](gpt-tools/README.md) |
 | **Batch Research & Multi-Vendor Audits** | **Zero-Dependency Python CLI** (`o0/o1` swap-counterbalanced + `Mean Swap %` & `RawA %`) | Python 3.9+ stdlib only (zero `pip install`) | [`scripts/ai_most_cli.py`](scripts/ai_most_cli.py) |
 
 ---
 
 ## 1. Try Immediately Without Code (ChatGPT Shared Project / Plugin / Gemini / Claude / Kimi / Qwen)
 
-- **ChatGPT Shared Project / Plugin (also compatible with Custom GPT):** Copy **only** the short, zero-theory Instructions block from [`gpt-tools/chatgpt-custom-gpt.md`](gpt-tools/chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim) with **NO Knowledge files attached** (Two-Track Zero-Contamination Rule: never upload [`gpt-tools/MOST_Knowledge_Reference.md`](gpt-tools/MOST_Knowledge_Reference.md) into a blind intuitive MOST project; reserve it strictly for a **separate** Paper Q&A or post-hoc `LS15` chat/project).
+- **ChatGPT Shared Project / Plugin (also compatible with Custom GPT):** Copy **only** the short, zero-theory Instructions block from [`gpt-tools/chatgpt-custom-gpt.md`](gpt-tools/chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim) with **NO Knowledge files attached** (Two-Track Zero-Contamination Rule: never upload [`gpt-tools/MOST_Knowledge_Reference.md`](gpt-tools/MOST_Knowledge_Reference.md) into a blind intuitive MOST project; reserve it strictly for a **separate** Paper Q&A or post-hoc `LS15` chat/project). *(Note: Use flagship multimodal models—lightweight free-tier models can drift toward novelty/individuality bias rather than living structure.)*
 - **Gemini Skill / Gem, Claude Project, or Universal Web-Chat Prompt Card:** See [`gpt-tools/gemini-gem-and-claude-project.md`](gpt-tools/gemini-gem-and-claude-project.md) (English & Chinese, zero knowledge files).
 
 **Quick Universal Prompt (attach Image A and Image B in any multimodal chat):**
@@ -42,15 +43,14 @@ Reply in 1–2 short plain lines: "Choice: A" (or "B") plus one short everyday s
 
 ---
 
-## 2. Use the Agent Skill (`$ai-most`) in Codex / Claude Code / Antigravity / Cursor
+## 2. Download & Install the Standalone Agent Skill (`ai-most-skill.zip`, 15 KB)
 
-1. [Download ZIP](https://github.com/eleanor-wsyy/ai-assisted-most/archive/refs/heads/main.zip) (or `git clone https://github.com/eleanor-wsyy/ai-assisted-most.git`).
-2. Open the repository folder in **Codex, Claude Code, Antigravity, Cursor, or OpenClaw** and start a new chat (no API key or Node.js required for in-chat inspection).
-3. Attach any two photos and run:
+1. **[Download standalone `ai-most-skill.zip` (15 KB)](https://github.com/eleanor-wsyy/ai-assisted-most/releases/latest/download/ai-most-skill.zip)** *(direct GitHub Pages mirror: [`ai-most-skill.zip`](https://eleanor-wsyy.github.io/ai-assisted-most/downloads/ai-most-skill.zip))* — bundles `ai-most/SKILL.md`, `agents/openai.yaml`, `references/research-protocol.md`, and the zero-dependency `scripts/ai_most_cli.py` without downloading the 20 MB image archive.
+2. Unzip the `ai-most/` folder into your agent's skills directory (for example `.agents/skills/ai-most/`, `.claude/skills/ai-most/`, or `~/.codex/skills/ai-most/`) — or [download the full repository ZIP](https://github.com/eleanor-wsyy/ai-assisted-most/archive/refs/heads/main.zip) if you also want all 7 Iconic Building pairs and 46 book pairs offline.
+3. Open **Antigravity, Claude Code, Codex, Cursor, or OpenClaw** (no API key required for in-chat evaluation), attach any two photos, and run:
    - English: `$ai-most Compare these two images with W1 (first = A, second = B).`
    - 中文：`$ai-most 用 W1 比较这两张图（第一张是 A，第二张是 B），先做直觉判断并预测 100 人分布。`
-   - Built-in **Iconic Buildings Showcase (`I01–I07`)** without hunting for photos: `$ai-most Test built-in iconic pair I01 (MIT Great Dome vs. Simmons Hall) or I02 (Harvard vs. Yale) with W1.`
-   - Classic book demo: `$ai-most Test built-in case B05 with W1 (SIM1 only).`
+   - Built-in **Iconic Buildings Showcase (`I01–I07`)** (in full repo): `$ai-most Test built-in iconic pair I07 (1941 FDR vs. 2026 Obama) or I01 (MIT Great Dome vs. Simmons Hall) with W1.`
 
 See [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md) and [`references/research-protocol.md`](.agents/skills/ai-most/references/research-protocol.md) for all six verbatim `W1–W6` wordings and zero-contamination protocol rules.
 

@@ -93,16 +93,26 @@ export function MostAiWorkbench() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             AI SKILL FOR MOST · LIVABLECITYLAB · HKUST-GZ
           </p>
-          {!showGuide && (
-            <button
-              type="button"
-              onClick={() => toggleGuide(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:border-primary hover:text-primary"
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={`${import.meta.env.BASE_URL}downloads/ai-most-skill.zip`}
+              download="ai-most-skill.zip"
+              className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-primary transition-colors"
             >
-              <HelpCircle size={13} />
-              {zh ? '查看 30 秒新手引导' : '30-sec Quick Start'}
-            </button>
-          )}
+              <Download size={13} />
+              {zh ? '一键下载独立 Skill (.zip · 15 KB)' : 'Download Standalone Skill (.zip · 15 KB)'}
+            </a>
+            {!showGuide && (
+              <button
+                type="button"
+                onClick={() => toggleGuide(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:border-primary hover:text-primary"
+              >
+                <HelpCircle size={13} />
+                {zh ? '查看 30 秒新手引导' : '30-sec Quick Start'}
+              </button>
+            )}
+          </div>
         </div>
         <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           From Analysis to Feeling
@@ -140,21 +150,29 @@ export function MostAiWorkbench() {
             </button>
           </div>
           <div className="grid gap-3 md:grid-cols-3 text-xs">
-            <div className="rounded-xl border border-primary/30 bg-white p-3.5 space-y-1">
+            <div className="rounded-xl border border-primary/30 bg-white p-3.5 space-y-2">
               <p className="font-bold text-primary">
-                {zh ? '方式 A · 直接调 Skill（新人最省事 · 零 Key）' : 'Way A · Agent Skill (Easiest · No Key)'}
+                {zh ? '方式 A · 下载独立 Skill（最推荐 · 零 Key）' : 'Way A · Standalone Skill (Best · No Key)'}
               </p>
               <p className="leading-relaxed text-stone-600">
                 {zh ? (
                   <>
-                    在 Antigravity / Claude Code / Codex / Cursor 里装好 <code>ai-most</code> Skill 后，<strong>不用开网页也不用填 API Key</strong>：直接把两张照片甩进对话框（或说「测 <code>I01</code>」），当前对话里的 AI 模型就会直接给出校准后的 MOST 判断。
+                    解压放进 Antigravity / Claude Code / Codex / Cursor 的 skills 目录后，<strong>不用填 API Key</strong>：直接把任意两张图甩进旗舰模型对话里即可实时运行纯盲测 MOST。
                   </>
                 ) : (
                   <>
-                    With the <code>ai-most</code> Skill in Antigravity, Claude Code, Codex, or Cursor, <strong>no API key is needed</strong>: simply drop two photos into chat (or ask to test <code>I01</code>) and the active model runs calibrated MOST immediately.
+                    Unzip into Antigravity, Claude Code, Codex, or Cursor skills folder—<strong>zero API key needed</strong>: drop any two photos into a flagship model chat for calibrated blind MOST.
                   </>
                 )}
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}downloads/ai-most-skill.zip`}
+                download="ai-most-skill.zip"
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+              >
+                <Download size={12} />
+                {zh ? '下载 ai-most-skill.zip (15 KB)' : 'Download ai-most-skill.zip (15 KB)'}
+              </a>
             </div>
             <div className="rounded-xl border border-stone-200 bg-white p-3.5 space-y-1">
               <p className="font-bold text-stone-900">
