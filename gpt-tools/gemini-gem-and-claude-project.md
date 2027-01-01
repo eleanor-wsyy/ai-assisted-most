@@ -12,7 +12,7 @@ Go to [Gemini](https://gemini.google.com/) → **Skills** (or legacy **Gem manag
 - **Name:** `AI-MOST (Blind Intuitive Test)`
 - **Knowledge files:** **`NONE — Do NOT upload MOST_Knowledge_Reference.md or any theory files.`**
 - **Instructions:** Paste the exact ultra-short, zero-theory **Instructions** block from [`chatgpt-custom-gpt.md`](chatgpt-custom-gpt.md#6-instructions-copy-paste-verbatim).
-- *(Empirical note: Across our 7-vendor, 19-model, 137,208-trial study, Google's frontier Gemini achieved **99.3%** on Michael Diamant streetscapes, **95.4%** on Western Styles, and **93.3%** Mean Swap Consistency with **49.1%** RawA.)*
+- *(Empirical note: Across our 7-vendor, 19-model, 137,334-trial study, Google's frontier Gemini achieved **99.3%** on Michael Diamant streetscapes, **95.4%** on Western Styles, and **93.3%** Mean Swap Consistency with **49.1%** RawA.)*
 
 ---
 
