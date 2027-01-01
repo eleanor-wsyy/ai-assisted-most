@@ -3,7 +3,7 @@
 Works directly in **ChatGPT Shared Projects** and **ChatGPT Plugins** (and remains compatible with legacy **Custom GPT** Builder).
 
 > **Why Zero Knowledge Files & Short Instructions Matter (Scientific Hygiene):**  
-> In our paper (*From Analysis to Feeling*, Section 3.1 & Section 3.3), every blind intuitive AI-MOST trial gave the model only anonymized A/B images and a minimal ordinary-participant prompt — with **zero mention of Christopher Alexander, *The Nature of Order*, Living Structure, or the 15 properties**. Putting theory or the 15 properties into the same system prompt or Project Knowledge files primes attention and conflicts with the experiment's zero-shot protocol. Keep blind intuitive MOST completely theory-free, and run optional analytical (`LS15`) or paper Q&A only in a **separate** chat or Project.
+> In our paper (*AI-MOST: AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty*, Section 3.1 & Section 3.3), every blind intuitive AI-MOST trial gave the model only anonymized A/B images and a minimal ordinary-participant prompt — with **zero mention of Christopher Alexander, *The Nature of Order*, Living Structure, or the 15 properties**. Putting theory or the 15 properties into the same system prompt or Project Knowledge files primes attention and conflicts with the experiment's zero-shot protocol. Keep blind intuitive MOST completely theory-free, and run optional analytical (`LS15`) or paper Q&A only in a **separate** chat or Project.
 
 ---
 

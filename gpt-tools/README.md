@@ -1,6 +1,6 @@
 # No-Code AI-MOST Tools Pack (ChatGPT Shared Project / Plugin, Gemini Skill / Gem, Claude Project & Universal Prompt Card)
 
-Companion interactive tools for the paper *"From Analysis to Feeling: An AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty"* (Bin Jiang & Shuyun Wang, LivableCityLAB, HKUST-GZ).
+Companion interactive tools for the paper *"AI-MOST: AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty"* (Bin Jiang & Shuyun Wang, LivableCityLAB, HKUST-GZ).
 
 These tools allow **anyone interested—architects, urban planners, students, and general readers—to use and test the Mirror-of-the-Self Test (MOST)** in seconds with **zero programming**.
 

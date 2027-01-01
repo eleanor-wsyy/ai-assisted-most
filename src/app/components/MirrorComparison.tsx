@@ -5,14 +5,14 @@ import { useLanguage } from "../i18n/LanguageContext";
 
 const PRESIDENTIAL_I07_VERIFIED = {
   en: {
-    title: "I07 Presidential Libraries · Verified 7-Lab Study Finding",
-    summary: "8 models across 7 independent AI labs (standardized eye-level blind test): 13 / 16 trials (81.2%) chose 1941 FDR Library (A)",
-    detail: "Google, Anthropic (Sonnet), Alibaba, ByteDance, and Zhipu all picked 1941 FDR consistently across both swapped orders; across the full 6-library round-robin tournament, FDR led at 71.2% vs. Obama Center at 32.5%.",
+    title: "I07 Presidential Libraries · Verified 7-Lab Flagship Study Finding",
+    summary: "All 7 primary vendor flagships (standardized eye-level blind test): 13 / 14 trials (92.9%) chose 1941 FDR Library (A)",
+    detail: "Google, OpenAI, Anthropic, Alibaba, ByteDance, and Zhipu AI all picked 1941 FDR consistently across both swapped orders (6/7 flagships); across the full 6-library round-robin tournament, FDR led at 78.6% vs. Obama Center at 28.6%.",
   },
   zh: {
-    title: "I07 总统图书馆对照 · 论文实证结论",
-    summary: "7 家实验室 8 模型标准化平视盲测：13 / 16 试次（81.2%）选 1941 罗斯福图书馆（A）",
-    detail: "Google、Anthropic (Sonnet)、Alibaba、ByteDance、Zhipu 均左右互换双序一致选 1941 FDR；6 座总统图书馆循环赛总胜率 FDR 71.2% vs. Obama 32.5%。",
+    title: "I07 总统图书馆对照 · 论文 7 旗舰实证结论",
+    summary: "7 家独立实验室主旗舰标准化平视盲测：13 / 14 试次（92.9%）选 1941 罗斯福图书馆（A）",
+    detail: "Google、OpenAI、Anthropic、Alibaba、ByteDance、Zhipu AI 均左右互换双序一致选 1941 FDR（6/7 旗舰一致）；6 座总统图书馆循环赛总胜率 FDR 78.6% vs. Obama 28.6%。",
   },
 };
 
@@ -184,8 +184,8 @@ export function MirrorComparison({
                           {item.pair === "I07" ? (
                             <p className="text-[11px] font-medium text-primary">
                               {zh
-                                ? "论文 7 厂 8 模型平视盲测：81.2% (13/16) 选 A（1941 FDR）"
-                                : "7-lab × 8-model eye-level blind test: 81.2% (13/16) chose A (1941 FDR)"}
+                                ? "论文 7 家旗舰平视盲测：92.9% (13/14) 选 A（1941 FDR）"
+                                : "7-lab flagship eye-level blind test: 92.9% (13/14) chose A (1941 FDR)"}
                             </p>
                           ) : (
                             <button

@@ -7,7 +7,7 @@
 
 Open-source skill, no-code AI tools, interactive companion exhibit, and blind swap-counterbalanced CLI accompanying:
 
-> **From Analysis to Feeling: An AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty**  
+> **AI-MOST: AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty**  
 > Bin Jiang and Shuyun Wang — LivableCityLAB, Thrust of Urban Governance and Design, The Hong Kong University of Science and Technology (Guangzhou)
 
 Grounded in Christopher Alexander's *The Nature of Order* (2002–2005) and Bin Jiang's *Living Structure + AI* framework, **AI-MOST** lets researchers, architects, urban planners, and curious readers test and audit the Mirror-of-the-Self Test (MOST) across **any multimodal AI family** (GPT, Gemini, Claude, Kimi, Qwen, Doubao, GLM).
@@ -67,7 +67,7 @@ npm run dev
 - **`#mirror` (Human MOST Experience — Zero API Key):** Calmly compare **7 Iconic Buildings (`I01–I07`)**, the **6-pair Classic Book Sample**, or **all 46 *The Nature of Order* Book Pairs (`A01–A16`, `B01–B30`)** yourself, and compare your selections with Alexander's book direction, Jiang (2025) Beautimeter 15 properties scores, and verified 7-lab results.
 - **`#ai` (Skill Download & 7-Lab Study Exhibit — Zero API Key):**
   - **1-Click Standalone Skill Download (`ai-most-skill.zip`, 7 KB):** Download the physically zero-contamination Agent Skill (`SKILL.md` + post-judgment HTML visual comparison card renderer `render_most_card.py`, with zero theory files bundled inside).
-  - **Verified 7-Lab × 8-Model `I07` Dual-Order Audit Replay:** Inspect all 16 real blind `o0`/`o1` trials on *1941 FDR Library vs. 2026 Obama Center* (`13/16 = 81.2%` FDR, swap consistency, and slot-bias flips) without configuring any API key.
+  - **Verified 7-Lab Flagship `I07` Dual-Order Audit Replay:** Inspect all 14 real blind `o0`/`o1` trials across all seven vendor flagships on *1941 FDR Library vs. 2026 Obama Center* (`13/14 = 92.9%` FDR, `6/7` swap-consistent, and exact slot-bias audit) without configuring any API key.
   - **7 Built-in Iconic Buildings (`I01–I07`) Preview & 1-Click Prompt Copy:** Preview *MIT Dome vs. Simmons Hall*, *Harvard vs. Yale*, *Stanford vs. UChicago*, *UCLA vs. UCSD Geisel*, *Columbia vs. NYU*, *UW vs. Caltech*, and *1941 FDR vs. 2026 Obama*, and copy the calibrated zero-theory prompt for any chat model. *(For automated `o0/o1` multi-vendor API batches on your own photos, use the standalone Agent Skill or `scripts/ai_most_cli.py` below—eliminating browser CORS errors.)*
 - **Static Deployment (`npm run build`):** Configured with relative `base: './'` for instant GitHub Pages hosting.
 
@@ -104,9 +104,9 @@ python scripts/ai_most_cli.py --provider openai --model gpt-4o --pair imgA.jpg i
 
 ## 中文简明说明
 
-本仓库配套江斌教授与王姝匀（香港科技大学（广州） 宜居城市实验室 LivableCityLAB）论文 *From Analysis to Feeling: An AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty*，提供四种面向不同读者的使用方式：
+本仓库配套江斌教授与王姝匀（香港科技大学（广州） 宜居城市实验室 LivableCityLAB）论文 *AI-MOST: AI-Assisted Mirror-of-the-Self Test for Assessing Architectural and Urban Beauty*，提供四种面向不同读者的使用方式：
 
-1. **在线伴随展厅（无需安装，全程免 API Key、支持 `EN | 中文` 切换）**：直接打开 https://eleanor-wsyy.github.io/ai-assisted-most/#mirror 即可安静体验 **7 组世界名校/总统图书馆地标** 与 **全部 46 对《秩序的本质》原图**；切换到 `#ai` 可免 Key 查看论文 `I07`（1941 罗斯福 vs. 2026 奥巴马）7 厂 8 模型 16 次真实双序盲测实证展板、预览 7 组地标并一键下载独立 Skill。
+1. **在线伴随展厅（无需安装，全程免 API Key、支持 `EN | 中文` 切换）**：直接打开 https://eleanor-wsyy.github.io/ai-assisted-most/#mirror 即可安静体验 **7 组世界名校/总统图书馆地标** 与 **全部 46 对《秩序的本质》原图**；切换到 `#ai` 可免 Key 查看论文 `I07`（1941 罗斯福 vs. 2026 奥巴马）7 家旗舰 14 次真实双序盲测实证展板（6/7 旗舰双序稳选 FDR，92.9%）、预览 7 组地标并一键下载独立 Skill。
 2. **免代码对话工具包（[`gpt-tools/`](gpt-tools/README.md)）**：可直接一键复制极简无理论指令到 **ChatGPT 共享项目（Projects）/ 插件**、**Google Gemini Skills / Gem**、**Claude Project**（严格遵循零污染双轨原则：盲测项目**零上传**知识库文件、默认仅输出 1–2 行，避免理论预置干扰；如需论文问答或事后 15 属性 `LS15` 分析请另开独立项目；建议使用旗舰多模态模型），也提供可直接粘贴进 **Kimi / 千问 / 豆包 / 智谱 / DeepSeek** 的通用校准提示词卡。
 3. **独立可下载物理零污染 Agent Skill（[下载 `ai-most-skill.zip`（7 KB）](https://eleanor-wsyy.github.io/ai-assisted-most/downloads/ai-most-skill.zip) / [`.agents/skills/ai-most/SKILL.md`](.agents/skills/ai-most/SKILL.md)）**：支持 Antigravity、Claude Code、Codex、Cursor、OpenClaw，仅打包纯盲测 `SKILL.md`、`openai.yaml` 与事后 HTML 视觉对比卡脚本（`render_most_card.py`），物理移除了所有理论参考文档与 15 属性列表，哪怕 AI 通读整个压缩包也 100% 零污染。
 4. **零依赖 Python 命令行（[`scripts/ai_most_cli.py`](scripts/ai_most_cli.py)）**：无须安装第三方包，一行命令即可在 GPT / Gemini / Claude / Kimi / Qwen / Doubao / GLM 上批量运行自动双序互换（`o0/o1`）盲测并输出完整校准健康度（`Mean Swap %` / `RawA %`）报告。

@@ -20,14 +20,13 @@ const VERIFIED_I07_SEVEN_LAB_TRIALS: Array<{
   o1Canon: 'A' | 'B';
   consistent: boolean;
 }> = [
-  { vendor: 'Google', model: 'gemini-3.8-flash', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Google', model: 'gemini-4-neon', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'OpenAI', model: 'gpt-6.3-astra', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
   { vendor: 'Anthropic', model: 'claude-sonnet-5-5', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
-  { vendor: 'Alibaba', model: 'qwen3.7-flash', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Alibaba', model: 'qwen4-max', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
   { vendor: 'ByteDance', model: 'doubao-seed-2-0-lite', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
-  { vendor: 'Zhipu', model: 'glm-5.3-flashx', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
-  { vendor: 'OpenAI', model: 'gpt-6-luna', o0Raw: 'A', o0Canon: 'A', o1Raw: 'A', o1Canon: 'B', consistent: false },
-  { vendor: 'Anthropic', model: 'claude-haiku-5-5', o0Raw: 'B', o0Canon: 'B', o1Raw: 'B', o1Canon: 'A', consistent: false },
-  { vendor: 'Moonshot', model: 'kimi-k2.5', o0Raw: 'B', o0Canon: 'B', o1Raw: 'B', o1Canon: 'A', consistent: false },
+  { vendor: 'Zhipu AI', model: 'glm-5.3-flashx', o0Raw: 'A', o0Canon: 'A', o1Raw: 'B', o1Canon: 'A', consistent: true },
+  { vendor: 'Moonshot', model: 'kimi-k31pro', o0Raw: 'A', o0Canon: 'A', o1Raw: 'A', o1Canon: 'B', consistent: false },
 ];
 
 const ZERO_THEORY_BLIND_PROMPT = `Imagine you are an ordinary participant. Look calmly at Image A (first/left) and Image B (second/right), and answer independently:
@@ -81,8 +80,8 @@ export function MostAiWorkbench() {
         <div className="space-y-3">
           <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {zh
-              ? 'From Analysis to Feeling · 零 API Key 跨平台 AI 技能'
-              : 'From Analysis to Feeling — Standalone AI Skill for MOST'}
+              ? 'AI-MOST · 零 API Key 跨平台 AI 技能'
+              : 'AI-MOST — Standalone AI Skill for MOST'}
           </h1>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
             {zh ? (
@@ -173,7 +172,7 @@ export function MostAiWorkbench() {
         </div>
       </section>
 
-      {/* 2. Verified 7-Lab × 8-Model Blind Swap Audit Exhibit (I07) */}
+      {/* 2. Verified 7-Lab Flagship Blind Swap Audit Exhibit (I07) */}
       <section className="space-y-5">
         <div className="space-y-1.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
@@ -181,13 +180,13 @@ export function MostAiWorkbench() {
           </p>
           <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground">
             {zh
-              ? 'I07 总统图书馆盲测：7 家实验室 × 8 模型双序体检（1941 FDR vs. 2026 Obama）'
-              : 'I07 Presidential Libraries: 7 Labs × 8 Models Dual-Order Audit (1941 FDR vs. 2026 Obama)'}
+              ? 'I07 总统图书馆盲测：7 家实验室旗舰双序体检（1941 FDR vs. 2026 Obama）'
+              : 'I07 Presidential Libraries: 7 Vendor Flagships Dual-Order Audit (1941 FDR vs. 2026 Obama)'}
           </h2>
           <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {zh
-              ? '严格控制白天平视立面视角，将同一对照片分正序 o0 (A|B) 与反序 o1 (B|A) 独立盲测 16 次：5 个跨厂商模型左右互换 100% 稳选 1941 罗斯福图书馆（A），而 3 个偏置/轻量模型暴露出固定选左或选右的位置偏置。'
-              : 'Standardized daytime eye-level facades tested independently in forward o0 (A|B) and swapped o1 (B|A) order across 16 blind trials: 5 models chose 1941 FDR (A) consistently across both orders, while 3 models revealed left/right positional bias.'}
+              ? '严格控制白天平视立面视角，将同一对照片分正序 o0 (A|B) 与反序 o1 (B|A) 跨全部 7 家主旗舰独立盲测 14 次：6 家旗舰左右互换 100% 稳选 1941 罗斯福图书馆（A），仅 1 家暴露出固定选左的位置偏置。'
+              : 'Standardized daytime eye-level facades tested independently in forward o0 (A|B) and swapped o1 (B|A) order across all 7 primary vendor flagships (14 blind trials): 6 of 7 flagships chose 1941 FDR (A) consistently across both orders, while 1 revealed a left-slot positional flip.'}
           </p>
         </div>
 
@@ -196,7 +195,7 @@ export function MostAiWorkbench() {
             <div className="flex items-center justify-between text-xs font-bold">
               <span>Image A · 1941 FDR Library</span>
               <span className="rounded-full bg-stone-900 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                {zh ? '81.2% 试次胜出 (13/16)' : '81.2% of trials (13/16)'}
+                {zh ? '92.9% 试次胜出 (13/14)' : '92.9% of trials (13/14)'}
               </span>
             </div>
             <img
@@ -209,7 +208,7 @@ export function MostAiWorkbench() {
             <div className="flex items-center justify-between text-xs font-semibold text-stone-700">
               <span>Image B · 2026 Obama Center</span>
               <span className="text-[11px] text-muted-foreground">
-                {zh ? '18.8% 试次 (3/16)' : '18.8% of trials (3/16)'}
+                {zh ? '7.1% 试次 (1/14)' : '7.1% of trials (1/14)'}
               </span>
             </div>
             <img
@@ -223,18 +222,18 @@ export function MostAiWorkbench() {
         <div className="grid gap-3 sm:grid-cols-3 text-xs">
           <div className="rounded-xl border border-border bg-white p-3.5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {zh ? '1941 FDR 胜率（16 次盲测）' : '1941 FDR Share (16 Trials)'}
+              {zh ? '1941 FDR 胜率（14 次盲测）' : '1941 FDR Share (14 Trials)'}
             </p>
             <p className="mt-1 font-serif text-2xl font-semibold text-stone-900">
-              81.2% <span className="font-sans text-xs font-medium text-muted-foreground">(13 / 16)</span>
+              92.9% <span className="font-sans text-xs font-medium text-muted-foreground">(13 / 14)</span>
             </p>
           </div>
           <div className="rounded-xl border border-border bg-white p-3.5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {zh ? '双序一致模型（全选 FDR）' : 'Swap-Consistent Models'}
+              {zh ? '双序一致旗舰（全选 FDR）' : 'Swap-Consistent Flagships'}
             </p>
             <p className="mt-1 font-serif text-2xl font-semibold text-stone-900">
-              5 / 8 <span className="font-sans text-xs font-medium text-emerald-700">(5/5 → A)</span>
+              6 / 7 <span className="font-sans text-xs font-medium text-emerald-700">(6/6 → A)</span>
             </p>
           </div>
           <div className="rounded-xl border border-border bg-white p-3.5">
@@ -242,7 +241,7 @@ export function MostAiWorkbench() {
               {zh ? '原始选左率 RawA %（理想 50%）' : 'RawA % (Ideal 50.0%)'}
             </p>
             <p className="mt-1 font-serif text-2xl font-semibold text-stone-900">
-              43.8% <span className="font-sans text-xs font-medium text-muted-foreground">(7 / 16)</span>
+              57.1% <span className="font-sans text-xs font-medium text-muted-foreground">(8 / 14)</span>
             </p>
           </div>
         </div>
